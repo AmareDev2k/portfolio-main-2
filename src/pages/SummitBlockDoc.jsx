@@ -128,6 +128,17 @@ export default function SummitBlockDoc() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [browserTab, setBrowserTab] = useState('chrome');
+  const [installMethod, setInstallMethod] = useState('windows');
+
+  const browsers = [
+    { id: 'chrome', name: 'Google Chrome', url: 'chrome://extensions' },
+    { id: 'edge', name: 'Microsoft Edge', url: 'edge://extensions' },
+    { id: 'brave', name: 'Brave Browser', url: 'brave://extensions' },
+    { id: 'opera', name: 'Opera', url: 'opera://extensions' },
+    { id: 'vivaldi', name: 'Vivaldi', url: 'vivaldi://extensions' },
+  ];
+
+  const currentBrowser = browsers.find((b) => b.id === browserTab) || browsers[0];
 
   useEffect(() => {
     document.title = 'Summit Block — Documentation | Aravinda Amarasingha';
@@ -138,7 +149,7 @@ export default function SummitBlockDoc() {
   const sections = [
     { id: 'overview', title: 'Overview & Highlights', icon: ShieldCheck },
     { id: 'why-summit', title: 'Key Capabilities', icon: Lightning },
-    { id: 'installation', title: 'Quick Start & Activation', icon: Browsers },
+    { id: 'installation', title: 'Installation Guide', icon: Browsers },
     { id: 'architecture', title: 'Architecture & Engine', icon: Cpu },
     { id: 'filters', title: 'Writing & Adding Filters', icon: FileCode },
     { id: 'developer', title: 'Developer Commands', icon: TerminalWindow },
@@ -221,7 +232,7 @@ export default function SummitBlockDoc() {
                 Summit Block
               </span>
               <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                Docs v1.1.0
+                Docs v1.2.0
               </span>
             </div>
           </div>
@@ -249,11 +260,11 @@ export default function SummitBlockDoc() {
             </button>
 
             <a
-              href="https://github.com/AmareDev2k/summit-block/releases/download/v1.1.0/Summit-Block-Setup-v1.1.0.exe"
+              href="https://github.com/AmareDev2k/summit-block/releases/download/v1.2.0/Summit-Block-Setup-v1.2.0.exe"
               className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/90 hover:bg-emerald-400 text-black px-3.5 py-1.5 text-xs font-semibold shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all active:scale-95"
             >
               <DownloadSimple weight="bold" className="h-3.5 w-3.5" />
-              <span>Download v1.1.0</span>
+              <span>Download v1.2.0</span>
             </a>
 
             {/* Mobile menu trigger */}
@@ -429,11 +440,11 @@ export default function SummitBlockDoc() {
                 {/* Primary Quick CTA buttons */}
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
-                    href="https://github.com/AmareDev2k/summit-block/releases/download/v1.1.0/Summit-Block-Setup-v1.1.0.exe"
+                    href="https://github.com/AmareDev2k/summit-block/releases/download/v1.2.0/Summit-Block-Setup-v1.2.0.exe"
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black px-5 py-3 text-sm font-semibold shadow-[0_0_25px_rgba(16,185,129,0.35)] transition-all active:scale-95 group"
                   >
                     <DownloadSimple weight="bold" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                    <span>Download Installer (.exe v1.1.0)</span>
+                    <span>Download Installer (.exe v1.2.0)</span>
                   </a>
                   <button
                     type="button"
@@ -533,200 +544,605 @@ export default function SummitBlockDoc() {
               </div>
             </section>
 
-            {/* 3. INSTALLATION & BROWSER ACTIVATION GUIDE */}
-            <section id="installation" className="scroll-mt-28 space-y-6">
-              <div className="border-b border-white/[0.08] pb-3">
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
-                  <Browsers weight="bold" className="h-6 w-6 text-emerald-400" />
-                  <span>Quick Start & Browser Activation</span>
+            {/* 3. INSTALLATION GUIDE */}
+            <section id="installation" className="scroll-mt-28 space-y-8">
+              <div className="border-b border-white/[0.08] pb-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    v1.2.0 Release
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-mono text-foreground/70">
+                    Chromium • Manifest V3
+                  </span>
+                </div>
+                <h2 className="text-xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                  <Browsers weight="bold" className="h-7 w-7 text-emerald-400" />
+                  <span>Summit Block Installation Guide</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-foreground/60 mt-1">
-                  Download the automated Windows installer or load the unpacked developer extension in Chrome, Brave, Edge, and Opera.
+                <p className="text-xs sm:text-sm text-foreground/75 mt-1.5 max-w-2xl leading-relaxed">
+                  Summit Block is a privacy-focused ad and tracker blocker for Chrome and other Chromium-based browsers.
                 </p>
               </div>
 
-              {/* Direct Executable Release Card */}
-              <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/10 to-transparent p-5 sm:p-6 backdrop-blur-xl relative overflow-hidden shadow-[0_0_30px_rgba(16,185,129,0.08)]">
-                <div className="absolute top-0 right-0 -mt-10 -mr-10 h-40 w-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Release v1.1.0
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-mono text-foreground/70">
-                        <WindowsLogo weight="bold" className="h-3.5 w-3.5 text-cyan-400" /> Windows (.exe)
-                      </span>
+              {/* Requirements Card */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 backdrop-blur-xl space-y-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <ShieldCheck weight="bold" className="h-5 w-5 text-emerald-400" />
+                  <span>Requirements & System Compatibility</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-foreground/80">
+                  <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="font-semibold text-white flex items-center gap-2">
+                      <Browsers weight="bold" className="h-4 w-4 text-cyan-400" />
+                      <span>Supported Browsers</span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                      Summit Block Windows Setup Installer
-                    </h3>
-                    <p className="text-xs text-foreground/75 max-w-xl leading-relaxed">
-                      Download the standalone executable setup for Windows. Installs the extension package, registers required local policies, and enables Manifest V3 blocking with a single click.
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Chrome 114 or newer, or any modern Chromium-based browser:
                     </p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {['Chrome 114+', 'Edge', 'Brave', 'Opera', 'Vivaldi'].map((b) => (
+                        <span
+                          key={b}
+                          className="px-2 py-0.5 rounded-md border border-white/10 bg-white/[0.04] font-mono text-[11px] text-foreground/90"
+                        >
+                          {b}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="shrink-0">
-                    <a
-                      href="https://github.com/AmareDev2k/summit-block/releases/download/v1.1.0/Summit-Block-Setup-v1.1.0.exe"
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black px-5 py-3 text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all active:scale-95 group"
+                  <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="font-semibold text-white flex items-center gap-2">
+                      <WindowsLogo weight="bold" className="h-4 w-4 text-emerald-400" />
+                      <span>Windows Permissions</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Windows users need <strong>administrator permission</strong> to run the automated Windows installer and register extension assets.
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">
+                      <WarningCircle weight="bold" className="h-3.5 w-3.5" />
+                      <span>Run installer as administrator</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Install Method Switcher Tabs */}
+              <div className="space-y-6">
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="flex items-center gap-2 p-1 rounded-xl border border-white/10 bg-black/50">
+                    <button
+                      type="button"
+                      onClick={() => setInstallMethod('windows')}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                        installMethod === 'windows'
+                          ? 'bg-emerald-500 text-black shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                          : 'text-foreground/70 hover:text-white'
+                      }`}
                     >
-                      <DownloadSimple weight="bold" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                      <span>Download Summit-Block-Setup-v1.1.0.exe</span>
-                    </a>
+                      <WindowsLogo weight="bold" className="h-4 w-4" />
+                      <span>Windows Installation (Recommended)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInstallMethod('manual')}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                        installMethod === 'manual'
+                          ? 'bg-emerald-500 text-black shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                          : 'text-foreground/70 hover:text-white'
+                      }`}
+                    >
+                      <FileCode weight="bold" className="h-4 w-4" />
+                      <span>Manual Installation (Developer Mode)</span>
+                    </button>
                   </div>
+
+                  <span className="text-[11px] font-mono text-foreground/50">
+                    {installMethod === 'windows' ? 'Automated executable setup' : 'Unpacked directory setup'}
+                  </span>
+                </div>
+
+                {/* Method 1: Windows Installation */}
+                {installMethod === 'windows' && (
+                  <div className="space-y-6">
+                    {/* Hero Download Card */}
+                    <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/10 to-transparent p-5 sm:p-7 backdrop-blur-xl relative overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.12)]">
+                      <div className="absolute top-0 right-0 -mt-10 -mr-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              Official Release v1.2.0
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-mono text-foreground/70">
+                              <WindowsLogo weight="bold" className="h-3.5 w-3.5 text-cyan-400" /> Windows (.exe)
+                            </span>
+                          </div>
+                          <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                            Download Summit Block Installer
+                          </h3>
+                          <p className="text-xs text-foreground/75 max-w-xl leading-relaxed">
+                            Standalone Windows setup wizard. Installs extension assets directly into Program Files for fast, private, zero-telemetry ad and tracker blocking.
+                          </p>
+                        </div>
+
+                        <div className="shrink-0">
+                          <a
+                            href="https://github.com/AmareDev2k/summit-block/releases/download/v1.2.0/Summit-Block-Setup-v1.2.0.exe"
+                            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black px-6 py-3.5 text-xs sm:text-sm font-semibold shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all active:scale-95 group"
+                          >
+                            <DownloadSimple weight="bold" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                            <span>Download Summit-Block-Setup-v1.2.0.exe</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Windows 8-Step Walkthrough */}
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-6">
+                      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                        <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                          <WindowsLogo weight="bold" className="h-4 w-4 text-emerald-400" />
+                          <span>Windows Installation Steps</span>
+                        </h4>
+                        <span className="font-mono text-[11px] text-foreground/50">8-Step Setup Guide</span>
+                      </div>
+
+                      <div className="space-y-5">
+                        {/* Step 1 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">1</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Download the installer</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Download the latest <code className="text-emerald-300">Summit-Block-Setup-v1.2.0.exe</code> installer using the button above.
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Step 2 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">2</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Run the installer as administrator</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Right-click <code className="text-foreground/90">Summit-Block-Setup-v1.2.0.exe</code> in your Downloads folder and choose <strong>"Run as administrator"</strong>.
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Step 3 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">3</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Follow the setup wizard</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Follow the setup wizard and keep the default installation location unless you have a reason to change it.
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Step 4 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">4</span>
+                          <div className="space-y-3 w-full">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Open the browser extensions page</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              When installation finishes, open your browser extensions page:
+                            </p>
+
+                            {/* Browser Selector Tabs */}
+                            <div className="space-y-2 pt-1">
+                              <div className="flex flex-wrap gap-1.5">
+                                {browsers.map((tab) => (
+                                  <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => setBrowserTab(tab.id)}
+                                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                                      browserTab === tab.id
+                                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold'
+                                        : 'bg-white/[0.03] text-foreground/60 border border-white/[0.08] hover:text-white'
+                                    }`}
+                                  >
+                                    {tab.name}
+                                  </button>
+                                ))}
+                              </div>
+                              <CodeBlock
+                                code={currentBrowser.url}
+                                language="url"
+                                caption={`Paste into ${currentBrowser.name} address bar`}
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Step 5 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">5</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Turn on Developer mode</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Turn on <strong>Developer mode</strong> (located in the top-right corner of the extensions page).
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Step 6 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">6</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Click "Load unpacked"</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Click the <strong>Load unpacked</strong> button on the top-left of the extensions page.
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Step 7 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/10">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/30 font-mono text-xs font-bold text-emerald-300">7</span>
+                          <div className="space-y-2 w-full">
+                            <div className="text-xs sm:text-sm font-semibold text-white flex items-center justify-between">
+                              <span>Select the installed extension folder</span>
+                              <span className="text-[11px] font-mono text-emerald-400">Installation Folder</span>
+                            </div>
+                            <p className="text-xs text-foreground/80 leading-relaxed">
+                              Select this folder:
+                            </p>
+                            <CodeBlock
+                              code="C:\Program Files\Summit Block\extension"
+                              language="text"
+                              caption="Exact folder path to select"
+                            />
+                            <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-950/20 text-xs text-amber-200/90 leading-relaxed space-y-1">
+                              <div className="font-semibold flex items-center gap-1.5 text-amber-300">
+                                <WarningCircle weight="bold" className="h-4 w-4" />
+                                <span>Folder selection rule:</span>
+                              </div>
+                              <p>
+                                Select the <strong>extension</strong> folder itself. It must contain <code>manifest.json</code>.
+                                Do not select <code>Downloads</code> or the parent <code>Summit Block</code> folder.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Step 8 */}
+                        <div className="flex items-start gap-3.5 p-4 rounded-xl border border-white/[0.06] bg-black/40">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-mono text-xs font-bold text-emerald-400">8</span>
+                          <div className="space-y-1">
+                            <div className="text-xs sm:text-sm font-semibold text-white">Pin Summit Block from extensions menu</div>
+                            <p className="text-xs text-foreground/75 leading-relaxed">
+                              Pin Summit Block from the browser's extensions menu (puzzle piece icon) to keep the shield counter active in your toolbar.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Load Unpacked Note Callout */}
+                      <Callout type="note" title="Chromium Load unpacked notice">
+                        The installer places the extension files on your computer, but Chromium browsers require this one-time <strong>Load unpacked</strong> step for a local extension.
+                      </Callout>
+                    </div>
+                  </div>
+                )}
+
+                {/* Method 2: Manual Installation */}
+                {installMethod === 'manual' && (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-6">
+                    <div className="border-b border-white/[0.08] pb-4">
+                      <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                        <FileCode weight="bold" className="h-4 w-4 text-emerald-400" />
+                        <span>Manual Installation</span>
+                      </h4>
+                      <p className="text-xs text-foreground/70 mt-1">
+                        Use this method if you do not want to use the Windows installer.
+                      </p>
+                    </div>
+
+                    <div className="space-y-5">
+                      {/* Step 1 */}
+                      <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">1</span>
+                          <span>Download or Clone Summit Block</span>
+                        </div>
+                        <p className="text-xs text-foreground/75 leading-relaxed">
+                          Download or clone the Summit Block project:
+                        </p>
+                        <CodeBlock code="git clone https://github.com/AmareDev2k/summit-block.git" language="bash" />
+                      </div>
+
+                      {/* Step 2 */}
+                      <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">2</span>
+                          <span>Open the browser extensions page</span>
+                        </div>
+                        <p className="text-xs text-foreground/75 leading-relaxed">
+                          Open the browser extensions page:
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {browsers.map((tab) => (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => setBrowserTab(tab.id)}
+                              className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                                browserTab === tab.id
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                  : 'bg-white/[0.03] text-foreground/60 border border-white/[0.08] hover:text-white'
+                              }`}
+                            >
+                              {tab.name}
+                            </button>
+                          ))}
+                        </div>
+                        <CodeBlock
+                          code={currentBrowser.url}
+                          language="url"
+                          caption={`Paste in ${currentBrowser.name}`}
+                        />
+                      </div>
+
+                      {/* Step 3 */}
+                      <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">3</span>
+                          <span>Turn on Developer mode</span>
+                        </div>
+                        <p className="text-xs text-foreground/75 leading-relaxed">
+                          Turn on <strong>Developer mode</strong> in the top-right corner.
+                        </p>
+                      </div>
+
+                      {/* Step 4 */}
+                      <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">4</span>
+                          <span>Click "Load unpacked"</span>
+                        </div>
+                        <p className="text-xs text-foreground/75 leading-relaxed">
+                          Click the <strong>Load unpacked</strong> button on the extensions toolbar.
+                        </p>
+                      </div>
+
+                      {/* Step 5 */}
+                      <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/10 space-y-3">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-300 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/30 text-[11px]">5</span>
+                          <span>Select project folder containing manifest.json</span>
+                        </div>
+                        <p className="text-xs text-foreground/80 leading-relaxed">
+                          Select the project folder containing <code>manifest.json</code>. The selected folder should contain:
+                        </p>
+                        <CodeBlock
+                          code={`manifest.json\nsrc\\\nassets\\`}
+                          language="text"
+                          caption="Required folder contents"
+                        />
+                      </div>
+
+                      {/* Step 6 */}
+                      <div className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">6</span>
+                          <span>Pin Summit Block to the toolbar</span>
+                        </div>
+                        <p className="text-xs text-foreground/75 leading-relaxed">
+                          Pin Summit Block to the toolbar for fast access.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Confirm Summit Block is working */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-5">
+                <div className="border-b border-white/[0.08] pb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    <ShieldCheck weight="bold" className="h-5 w-5 text-emerald-400" />
+                    <span>Confirm that Summit Block is working</span>
+                  </h3>
+                  <p className="text-xs text-foreground/60 mt-1">
+                    Verify that the ad and tracker blocking engine is active:
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    {
+                      num: '1',
+                      title: 'Open an ad-supported website',
+                      desc: 'Open a website with advertisements or tracking requests.',
+                    },
+                    {
+                      num: '2',
+                      title: 'Click toolbar icon',
+                      desc: 'Click the Summit Block toolbar icon.',
+                    },
+                    {
+                      num: '3',
+                      title: 'Check request counter',
+                      desc: 'Check the blocked-request counter to observe prevented network calls.',
+                    },
+                    {
+                      num: '4',
+                      title: 'Review extension settings',
+                      desc: 'Open the extension settings to review filtering, allowlist, and privacy options.',
+                    },
+                  ].map((item) => (
+                    <div key={item.num} className="p-4 rounded-xl border border-white/[0.06] bg-black/40 space-y-1.5">
+                      <div className="flex items-center gap-2 font-semibold text-xs text-white">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-[11px]">
+                          {item.num}
+                        </span>
+                        <span>{item.title}</span>
+                      </div>
+                      <p className="text-xs text-foreground/70 leading-relaxed pl-7">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center gap-3 text-xs text-emerald-200">
+                  <Check weight="bold" className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <span>
+                    The extension works locally and does not require an account or a separate background application.
+                  </span>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center gap-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-foreground/50">
-                  Manual Installation (Developer Mode)
-                </span>
-                <div className="h-px flex-1 bg-white/[0.06]" />
-              </div>
+              {/* Updating Summit Block */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-5">
+                <div className="border-b border-white/[0.08] pb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    <Sparkle weight="bold" className="h-5 w-5 text-emerald-400" />
+                    <span>Updating Summit Block</span>
+                  </h3>
+                  <p className="text-xs text-foreground/60 mt-1">
+                    Keep your blocking filters and extension engine up-to-date.
+                  </p>
+                </div>
 
-              {/* Browser selector tabs */}
-              <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
-                {[
-                  { id: 'chrome', name: 'Google Chrome', uri: 'chrome://extensions' },
-                  { id: 'brave', name: 'Brave Browser', uri: 'brave://extensions' },
-                  { id: 'edge', name: 'Microsoft Edge', uri: 'edge://extensions' },
-                  { id: 'chromium', name: 'Other Chromium (Opera, Vivaldi)', uri: 'chrome://extensions' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setBrowserTab(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                      browserTab === tab.id
-                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                        : 'text-foreground/60 hover:text-white hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {tab.name}
-                  </button>
-                ))}
-              </div>
-
-              {/* 4-Step Walkthrough Card */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Step 1 */}
-                  <div className="space-y-2 p-4 rounded-xl border border-white/[0.06] bg-black/40">
-                    <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">1</span>
-                      <span>Unpack the Repository</span>
+                  {/* Windows installer update */}
+                  <div className="p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold text-white uppercase tracking-wider font-mono">
+                      <WindowsLogo weight="bold" className="h-4 w-4 text-emerald-400" />
+                      <span>Windows installer</span>
                     </div>
-                    <p className="text-xs text-foreground/75 leading-relaxed">
-                      Download or clone the repository to your computer. The folder containing <code>manifest.json</code> is the root extension directory.
-                    </p>
-                    <CodeBlock code="git clone https://github.com/AmareDev2k/summit-block.git" language="bash" />
+                    <ol className="space-y-2 text-xs text-foreground/75 list-decimal list-inside leading-relaxed">
+                      <li>Remove the old version from <strong>Apps & features</strong> or <strong>Installed apps</strong>.</li>
+                      <li>Install the new Summit Block installer.</li>
+                      <li>Return to the browser extensions page.</li>
+                      <li>
+                        Click <strong>Load unpacked</strong> again and select:
+                        <CodeBlock
+                          code="C:\Program Files\Summit Block\extension"
+                          language="text"
+                          caption="Updated extension folder"
+                        />
+                      </li>
+                    </ol>
                   </div>
 
-                  {/* Step 2 */}
-                  <div className="space-y-2 p-4 rounded-xl border border-white/[0.06] bg-black/40">
-                    <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">2</span>
-                      <span>Navigate to Extensions</span>
+                  {/* Manual installation update */}
+                  <div className="p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold text-white uppercase tracking-wider font-mono">
+                      <FileCode weight="bold" className="h-4 w-4 text-cyan-400" />
+                      <span>Manual installation</span>
                     </div>
-                    <p className="text-xs text-foreground/75 leading-relaxed">
-                      Open a new browser tab and navigate to the extensions manager page for your browser:
-                    </p>
-                    <CodeBlock
-                      code={
-                        browserTab === 'edge'
-                          ? 'edge://extensions'
-                          : browserTab === 'brave'
-                          ? 'brave://extensions'
-                          : 'chrome://extensions'
-                      }
-                      language="url"
-                      caption="Paste in address bar"
-                    />
+                    <ol className="space-y-2 text-xs text-foreground/75 list-decimal list-inside leading-relaxed">
+                      <li>Replace the old project files with the new version (or run <code>git pull</code>).</li>
+                      <li>Open the browser extensions page.</li>
+                      <li>Click the <strong>Reload</strong> button on the Summit Block extension card.</li>
+                    </ol>
                   </div>
-
-                  {/* Step 3 */}
-                  <div className="space-y-2 p-4 rounded-xl border border-white/[0.06] bg-black/40">
-                    <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">3</span>
-                      <span>Enable Developer Mode</span>
-                    </div>
-                    <p className="text-xs text-foreground/75 leading-relaxed">
-                      Locate the <strong>Developer mode</strong> toggle switch in the top-right corner of the extensions page and turn it <strong>ON</strong>.
-                    </p>
-                    <div className="rounded-lg border border-white/10 bg-white/[0.02] p-2.5 text-[11px] font-mono text-foreground/60 flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Developer Mode: Enabled (Top Right)</span>
-                    </div>
-                  </div>
-
-                  {/* Step 4 */}
-                  <div className="space-y-2 p-4 rounded-xl border border-white/[0.06] bg-black/40">
-                    <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 font-semibold uppercase">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px]">4</span>
-                      <span>Load Unpacked & Pin</span>
-                    </div>
-                    <p className="text-xs text-foreground/75 leading-relaxed">
-                      Click the <strong>Load unpacked</strong> button on the top-left, select the folder containing <code>manifest.json</code>, then pin the ⛰️ icon in your toolbar.
-                    </p>
-                    <div className="rounded-lg border border-white/10 bg-white/[0.02] p-2.5 text-[11px] font-mono text-foreground/60 flex items-center gap-2">
-                      <Check weight="bold" className="h-3.5 w-3.5 text-emerald-400" />
-                      <span>Extension active & counting blocks</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Verification checklist */}
-                <div className="border-t border-white/[0.08] pt-4 space-y-3">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-white font-semibold">
-                    How to verify it is working:
-                  </h4>
-                  <ul className="space-y-2 text-xs text-foreground/75">
-                    <li className="flex items-start gap-2">
-                      <Check weight="bold" className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Visit a content or news website; click the ⛰️ icon to watch the <em>blocked on this page</em> counter increment in real-time.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check weight="bold" className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Open Chrome DevTools (<code>F12</code>) → <strong>Network</strong> tab: blocked ad and tracker requests appear highlighted in red with status <code>net::ERR_BLOCKED_BY_CLIENT</code>.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check weight="bold" className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Flip the site switch off in the toolbar popup: the active page reloads with blocking paused.</span>
-                    </li>
-                  </ul>
                 </div>
               </div>
 
-              {/* Troubleshooting table */}
-              <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/40">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-white/10 bg-white/[0.03] text-foreground/60 font-mono uppercase tracking-wider">
-                    <tr>
-                      <th className="p-3.5">Troubleshooting Issue</th>
-                      <th className="p-3.5">Resolution</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/[0.06] text-foreground/80">
-                    <tr>
-                      <td className="p-3.5 font-medium text-white">"Manifest file is missing or unreadable"</td>
-                      <td className="p-3.5">You selected a parent directory. Choose the exact folder containing <code>manifest.json</code>.</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 font-medium text-white">Counter stays at 0</td>
-                      <td className="p-3.5">Reload the web page tab after installing; blocking counters activate upon new network requests.</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 font-medium text-white">Rule syntax error on load</td>
-                      <td className="p-3.5">Execute <code>python3 scripts/validate.py</code> to test static ruleset schemas and path integrity.</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 font-medium text-white">A specific website layout breaks</td>
-                      <td className="p-3.5">Flip the site toggle off in the popup to pause blocking on that domain, or add it to Options → Allowlist.</td>
-                    </tr>
-                  </tbody>
-                </table>
+              {/* Troubleshooting */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-5">
+                <div className="border-b border-white/[0.08] pb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    <WarningCircle weight="bold" className="h-5 w-5 text-amber-400" />
+                    <span>Troubleshooting</span>
+                  </h3>
+                  <p className="text-xs text-foreground/60 mt-1">
+                    Quick resolutions for common setup and browser loading situations.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {/* Issue 1 */}
+                  <div className="p-4 sm:p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span>“Manifest file is missing or unreadable”</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      The wrong folder was selected. Use <strong>Load unpacked</strong> and select the folder that directly contains <code>manifest.json</code>.
+                    </p>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      For the Windows installer, use:
+                    </p>
+                    <CodeBlock code="C:\Program Files\Summit Block\extension" language="text" />
+                  </div>
+
+                  {/* Issue 2 */}
+                  <div className="p-4 sm:p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span>“ads.json: Internal error while parsing rules”</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Uninstall the previous Summit Block version and install the latest installer. Then load the newly installed folder:
+                    </p>
+                    <CodeBlock code="C:\Program Files\Summit Block\extension" language="text" />
+                    <div className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">
+                      Do not reuse an older extracted folder from Downloads.
+                    </div>
+                  </div>
+
+                  {/* Issue 3 */}
+                  <div className="p-4 sm:p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span>The blocked counter stays at zero</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Reload the browser tab after installing the extension. Counters start when a page begins loading.
+                    </p>
+                  </div>
+
+                  {/* Issue 4 */}
+                  <div className="p-4 sm:p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span>A website is not working correctly</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Open the Summit Block popup and pause blocking for that website. Reload the page, then report the site and issue to the project maintainers.
+                    </p>
+                  </div>
+
+                  {/* Issue 5 */}
+                  <div className="p-4 sm:p-5 rounded-xl border border-white/[0.06] bg-black/40 space-y-2">
+                    <div className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span>The extension disappeared after restarting the browser</span>
+                    </div>
+                    <p className="text-xs text-foreground/75 leading-relaxed">
+                      Local unpacked extensions are managed through the browser's Developer mode. Open the extensions page and load the folder again if the browser removed it.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Uninstalling */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-4">
+                <div className="border-b border-white/[0.08] pb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    <WarningCircle weight="bold" className="h-5 w-5 text-red-400" />
+                    <span>Uninstalling</span>
+                  </h3>
+                  <p className="text-xs text-foreground/60 mt-1">
+                    To completely remove Summit Block:
+                  </p>
+                </div>
+
+                <ol className="space-y-2 text-xs sm:text-sm text-foreground/75 list-decimal list-inside leading-relaxed">
+                  <li>Open the browser extensions page.</li>
+                  <li>Remove Summit Block from the extension card.</li>
+                  <li>
+                    On Windows, uninstall <strong>Summit Block</strong> from <strong>Installed apps</strong> if you also want to remove the installed files.
+                  </li>
+                </ol>
               </div>
             </section>
 
@@ -957,7 +1373,7 @@ export default function SummitBlockDoc() {
                   <div className="text-xs font-semibold text-white">4. Generate production package for Chrome Web Store</div>
                   <CodeBlock
                     code="bash scripts/package.sh"
-                    caption="Creates store-ready archive in dist/summit-block-v1.1.0.zip"
+                    caption="Creates store-ready archive in dist/summit-block-v1.2.0.zip"
                   />
                 </div>
 
