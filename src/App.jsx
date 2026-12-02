@@ -3,10 +3,11 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import SummitBlockDoc from './pages/SummitBlockDoc';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import SmoothScrollProvider from './components/motion/SmoothScrollProvider';
 
 function App() {
   return (
-    <div className="App">
+    <SmoothScrollProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -15,7 +16,7 @@ function App() {
         </Routes>
       </BrowserRouter>
       <SpeedInsights />
-    </div>
+    </SmoothScrollProvider>
   );
 }
 
