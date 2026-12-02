@@ -52,14 +52,13 @@
         font-family: "Geist Sans", system-ui, sans-serif;
         position: relative;
         min-height: 100dvh;
-        overflow-x: hidden;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
     }
     html {
-        scroll-behavior: smooth;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 }
 

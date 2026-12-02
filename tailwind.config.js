@@ -19,6 +19,10 @@ module.exports = {
             vanguard: 'cubic-bezier(0.32,0.72,0,1)',
         },
   		colors: {
+            moss: {
+              200: '#e2ebc5', 300: '#cbd998', 400: '#b2c73a',
+              500: '#c5e645', 600: '#809240', 900: '#38452a', 950: '#242d1b',
+            },
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
