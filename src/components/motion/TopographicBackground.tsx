@@ -17,6 +17,8 @@ interface TopographicBackgroundProps {
   lineWidth?: number;
   /** Positioning mode: fixed full-viewport or absolute within a section */
   position?: "fixed" | "absolute";
+  /** Enable subtle cursor-reactive ripple field */
+  interactive?: boolean;
   /** Additional Tailwind / CSS classes */
   className?: string;
 }
@@ -61,6 +63,8 @@ const FRAGMENT_SHADER = `
   uniform float u_lineWidth;
   uniform float u_opacity;
   uniform vec3 u_lineColor;
+  uniform vec2 u_mouseUv;
+  uniform float u_mouseStrength;
 
   // 3D Simplex Noise
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -132,9 +136,21 @@ const FRAGMENT_SHADER = `
     vec2 uv = screenFrag / max(u_viewportHeight, 1.0);
     uv.y -= u_scroll * 0.00035;
 
+    float rippleLift = 0.0;
+    if (u_mouseStrength > 0.001) {
+      vec2 mouseTarget = u_mouseUv;
+      mouseTarget.y -= u_scroll * 0.00035;
+      vec2 delta = uv - mouseTarget;
+      float d = length(delta);
+      float influence = exp(-d * 5.2) * u_mouseStrength;
+      uv += normalize(delta + vec2(0.0001)) * influence * 0.032;
+      rippleLift = sin(d * 24.0 - u_time * 18.0) * influence * 0.14;
+    }
+
     // Two-octave noise for smooth organic contour shapes
     float n = snoise(vec3(uv * u_scale, u_time));
     n += 0.22 * snoise(vec3(uv * u_scale * 2.0 + 3.7, u_time * 0.7));
+    n += rippleLift;
 
     // Convert noise elevation into crisp 1px contour rings
     float v = n * u_lines;
@@ -153,6 +169,7 @@ export default function TopographicBackground({
   lines = 7.5,
   lineWidth = 1.2,
   position = "fixed",
+  interactive = false,
   className = "",
 }: TopographicBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -213,6 +230,8 @@ export default function TopographicBackground({
     const uLineWidth = gl.getUniformLocation(program, "u_lineWidth");
     const uOpacity = gl.getUniformLocation(program, "u_opacity");
     const uLineColor = gl.getUniformLocation(program, "u_lineColor");
+    const uMouseUv = gl.getUniformLocation(program, "u_mouseUv");
+    const uMouseStrength = gl.getUniformLocation(program, "u_mouseStrength");
 
     const [r, g, b] = hexToRgb(lineColor);
     gl.uniform1f(uScale, scale);
@@ -220,8 +239,16 @@ export default function TopographicBackground({
     gl.uniform1f(uLineWidth, lineWidth);
     gl.uniform1f(uOpacity, opacity);
     gl.uniform3f(uLineColor, r, g, b);
+    gl.uniform2f(uMouseUv, 0.5, 0.5);
+    gl.uniform1f(uMouseStrength, 0);
 
     let dpr = 1;
+    let targetMouseX = window.innerWidth * 0.5;
+    let targetMouseY = window.innerHeight * 0.5;
+    let curMouseX = targetMouseX;
+    let curMouseY = targetMouseY;
+    let targetStrength = 0;
+    let curStrength = 0;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.25);
@@ -255,10 +282,43 @@ export default function TopographicBackground({
     let rafId = 0;
     let isVisible = true;
 
+    const onPointerMove = (e: PointerEvent) => {
+      if (!interactive || prefersReducedMotion || e.pointerType !== "mouse") return;
+      targetMouseX = e.clientX;
+      targetMouseY = e.clientY;
+      targetStrength = 1;
+    };
+
+    const onPointerLeave = () => {
+      targetStrength = 0;
+    };
+
+    if (interactive) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.addEventListener("mouseleave", onPointerLeave);
+    }
+
     const drawFrame = (now: number) => {
       const elapsed = prefersReducedMotion
         ? 0
         : ((now - GLOBAL_TIME_ORIGIN) / 1000) * speed;
+
+      if (interactive && !prefersReducedMotion) {
+        curMouseX += (targetMouseX - curMouseX) * 0.12;
+        curMouseY += (targetMouseY - curMouseY) * 0.12;
+        curStrength += (targetStrength - curStrength) * 0.08;
+        targetStrength *= 0.96;
+
+        const vhPx = Math.max(window.innerHeight * dpr, 1);
+        gl.uniform2f(
+          uMouseUv,
+          (curMouseX * dpr) / vhPx,
+          ((window.innerHeight - curMouseY) * dpr) / vhPx
+        );
+        gl.uniform1f(uMouseStrength, curStrength);
+      } else {
+        gl.uniform1f(uMouseStrength, 0);
+      }
 
       if (position === "absolute" && !prefersReducedMotion) {
         const rect = canvas.getBoundingClientRect();
@@ -331,11 +391,15 @@ export default function TopographicBackground({
       resizeObserver?.disconnect();
       mediaQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("resize", resize);
+      if (interactive) {
+        window.removeEventListener("pointermove", onPointerMove);
+        document.removeEventListener("mouseleave", onPointerLeave);
+      }
       delete canvas.dataset.ready;
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [lineColor, opacity, speed, scale, lines, lineWidth, position]);
+  }, [lineColor, opacity, speed, scale, lines, lineWidth, position, interactive]);
 
   const positionClass =
     position === "absolute" ? "absolute inset-0 z-0" : "fixed inset-0 -z-10";
