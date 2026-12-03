@@ -18,7 +18,15 @@ function buildServerChassisGeometry() {
   const edges: [number, number][] = [];
   const limeNodes: number[] = [];
 
-  const addBox = (cx: number, cy: number, cz: number, w: number, h: number, d: number, markFrontNodes = false) => {
+  const addBox = (
+    cx: number,
+    cy: number,
+    cz: number,
+    w: number,
+    h: number,
+    d: number,
+    markFrontNodes = false
+  ) => {
     const base = vertices.length;
     const hw = w * 0.5;
     const hh = h * 0.5;
@@ -44,9 +52,7 @@ function buildServerChassisGeometry() {
     }
   };
 
-  // Outer rack frame
   addBox(0, 0, 0, 2.2, 3.1, 1.5);
-  // Four modular blade units stacked inside
   const bladeYs = [-1.05, -0.35, 0.35, 1.05];
   for (const by of bladeYs) {
     addBox(0, by, 0, 1.9, 0.44, 1.28, true);
@@ -58,8 +64,8 @@ function buildServerChassisGeometry() {
 const GEOMETRY = buildServerChassisGeometry();
 
 /**
- * Scroll-scrubbed isometric 3D wireframe hardware/server module anchored behind
- * the Selected Work section so project cards glide over it with depth.
+ * Scroll-rotating isometric 3D wireframe hardware/server module anchored behind
+ * Selected Work, synchronized cleanly to total scroll progress across the showcase.
  */
 export default function WireframeServerBackdrop({ triggerRef }: WireframeServerBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -74,7 +80,7 @@ export default function WireframeServerBackdrop({ triggerRef }: WireframeServerB
 
     const state = {
       rotY: -0.58,
-      rotX: 0.44,
+      rotX: 0.42,
       scrollShift: 0,
     };
 
@@ -113,14 +119,12 @@ export default function WireframeServerBackdrop({ triggerRef }: WireframeServerB
       }
       ctx.stroke();
 
-      // Subtle electric-lime telemetry LEDs on front blade corners
       ctx.fillStyle = "rgba(210, 255, 0, 0.34)";
       for (const idx of GEOMETRY.limeNodes) {
         const [px, py] = projected[idx];
         ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
       }
 
-      // Faint calibration crosshair centered on module
       ctx.strokeStyle = "rgba(244, 244, 240, 0.05)";
       ctx.beginPath();
       ctx.moveTo(cx - scale * 2.2, cy);
@@ -152,11 +156,11 @@ export default function WireframeServerBackdrop({ triggerRef }: WireframeServerB
       trigger: triggerEl,
       start: "top bottom",
       end: "bottom top",
-      scrub: 0.8,
+      scrub: 0.85,
       onUpdate: (self) => {
-        state.rotY = -0.58 + self.progress * Math.PI * 1.15;
-        state.rotX = 0.44 + Math.sin(self.progress * Math.PI) * 0.18;
-        state.scrollShift = (self.progress - 0.5) * -28;
+        state.rotY = -0.58 + self.progress * Math.PI * 1.45;
+        state.rotX = 0.42 + Math.sin(self.progress * Math.PI) * 0.16;
+        state.scrollShift = (self.progress - 0.5) * -22;
         draw();
       },
     });

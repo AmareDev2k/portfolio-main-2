@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, X } from '@phosphor-icons/react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import MagneticButton from './motion/MagneticButton';
+import { useSmoothScrollMetrics } from './motion/SmoothScrollProvider';
 
 const destinations = [
   ['home', 'Home'],
@@ -20,6 +21,7 @@ export default function PortfolioHeader() {
   const [active, setActive] = useState('home');
   const { scrollY, scrollYProgress } = useScroll();
   const backdropOpacity = useTransform(scrollY, [0, 100], [0, 1]);
+  const smoothScroll = useSmoothScrollMetrics();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,13 +41,23 @@ export default function PortfolioHeader() {
     menu.current?.close();
   }
 
+  function handleAnchorClick(e, id) {
+    e.preventDefault();
+    closeMenu();
+    if (smoothScroll?.scrollTo) {
+      smoothScroll.scrollTo(id === 'home' ? 0 : `#${id}`);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   function sectionLink(id, label) {
     return (
       <a
         key={id}
         href={'#' + id}
         aria-current={active === id ? 'location' : undefined}
-        onClick={closeMenu}
+        onClick={(e) => handleAnchorClick(e, id)}
         data-cursor="interactive"
       >
         {label}
@@ -62,7 +74,13 @@ export default function PortfolioHeader() {
       <header className="portfolio-header">
         <motion.div aria-hidden="true" className="header-backdrop" style={{ opacity: backdropOpacity }} />
         <div className="header-inner">
-          <a className="wordmark" href="#home" aria-label="Aravinda Amarasingha, home" data-cursor="interactive">
+          <a
+            className="wordmark"
+            href="#home"
+            aria-label="Aravinda Amarasingha, home"
+            onClick={(e) => handleAnchorClick(e, 'home')}
+            data-cursor="interactive"
+          >
             <span className="brand-symbol" aria-hidden="true" />
             <span>
               Aravinda<span className="brand-last">Amarasingha</span>
@@ -75,7 +93,13 @@ export default function PortfolioHeader() {
           </nav>
 
           <div className="header-actions">
-            <MagneticButton as="a" className="signal-btn" href="#contact" strength={0.28}>
+            <MagneticButton
+              as="a"
+              className="signal-btn"
+              href="#contact"
+              strength={0.28}
+              onClick={(e) => handleAnchorClick(e, 'contact')}
+            >
               Get in touch <ArrowUpRight weight="bold" aria-hidden="true" />
             </MagneticButton>
             <button

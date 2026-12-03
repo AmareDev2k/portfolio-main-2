@@ -10,120 +10,180 @@ import useReducedMotionPreference from "./useReducedMotionPreference";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STATEMENT_LINE_1 = ["Strong", "systems."];
-const STATEMENT_LINE_2 = ["Thoughtful", "interfaces."];
-
 /**
- * Scroll-pinned About section (< 768px falls back to unpinned clean reveals)
- * with a monochrome portrait reveal and word-by-word statement.
+ * Chapter 04 — About Me:
+ * - Left monochrome portrait reveals via horizontal left-to-right shutter wipe + scale settle
+ * - Right headline reveals line-by-line vertically inside masked wrappers
+ * - Bio & links glide horizontally from the right
+ * - Signature draws itself via live SVG stroke-dashoffset scrubbed to scroll
+ * - Topographic contours drift horizontally across the section
  */
 export default function ScannerPortrait() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const scanLineRef = useRef<HTMLDivElement | null>(null);
-  const scanGlowRef = useRef<HTMLDivElement | null>(null);
+  const shutterRef = useRef<HTMLDivElement | null>(null);
+  const portraitImgRef = useRef<HTMLImageElement | null>(null);
+  const topoDriftRef = useRef<HTMLDivElement | null>(null);
+  const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const bioGroupRef = useRef<HTMLDivElement | null>(null);
+  const sigPathRef = useRef<SVGPathElement | null>(null);
+  const sigFlourishRef = useRef<SVGPathElement | null>(null);
   const reduce = useReducedMotionPreference();
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const words = Array.from(section.querySelectorAll<HTMLElement>(".kinetic-word"));
+    const lines = lineRefs.current.filter(Boolean) as HTMLSpanElement[];
+    const sigPaths = [sigPathRef.current, sigFlourishRef.current].filter(Boolean) as SVGPathElement[];
+
     if (reduce) {
-      words.forEach((w) => {
-        w.style.opacity = "1";
+      if (shutterRef.current) shutterRef.current.style.clipPath = "inset(0 0% 0 0)";
+      if (portraitImgRef.current) portraitImgRef.current.style.transform = "scale(1)";
+      lines.forEach((l) => {
+        l.style.opacity = "1";
+        l.style.transform = "none";
+      });
+      if (bioGroupRef.current) {
+        bioGroupRef.current.style.opacity = "1";
+        bioGroupRef.current.style.transform = "none";
+      }
+      sigPaths.forEach((p) => {
+        p.style.strokeDashoffset = "0";
       });
       return;
     }
 
-    const mm = gsap.matchMedia();
-
-    // Desktop (>= 768px): brief scroll-pinned narrative and kinetic word highlight
-    mm.add("(min-width: 768px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=115%",
-          pin: true,
-          scrub: 0.65,
-          anticipatePin: 1,
-        },
-      });
-
-      if (scanLineRef.current) {
-        tl.fromTo(
-          scanLineRef.current,
-          { yPercent: 0, opacity: 0.95 },
-          { yPercent: 100, opacity: 1, ease: "none", duration: 1 },
-          0
-        );
-      }
-      if (scanGlowRef.current) {
-        tl.fromTo(
-          scanGlowRef.current,
-          { clipPath: "inset(0% 0% 100% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", ease: "none", duration: 1 },
-          0
-        );
-      }
-
-      if (words.length > 0) {
-        tl.fromTo(
-          words,
-          { opacity: 0.2 },
-          {
-            opacity: 1,
-            stagger: 0.18,
-            duration: 0.35,
-            ease: "power1.out",
-          },
-          0.05
-        );
-      }
-
-      return () => {
-        tl.kill();
-      };
-    });
-
-    // Mobile (< 768px): non-pinned scroll-triggered fade fallback
-    mm.add("(max-width: 767px)", () => {
-      const ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
+      // 1. Horizontal split-shutter wipe + internal image zoom-settle
+      if (shutterRef.current) {
         gsap.fromTo(
-          words,
-          { opacity: 0.25 },
+          shutterRef.current,
+          { clipPath: "inset(0 100% 0 0)" },
           {
-            opacity: 1,
-            stagger: 0.1,
-            duration: 0.55,
-            ease: "power2.out",
+            clipPath: "inset(0 0% 0 0)",
+            ease: "none",
             scrollTrigger: {
               trigger: section,
-              start: "top 75%",
+              start: "top 82%",
+              end: "top 24%",
+              scrub: 0.85,
+            },
+          }
+        );
+      }
+
+      if (portraitImgRef.current) {
+        gsap.fromTo(
+          portraitImgRef.current,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 82%",
+              end: "top 24%",
+              scrub: 0.85,
+            },
+          }
+        );
+      }
+
+      // 2. Masked vertical line-by-line headline reveal
+      if (lines.length) {
+        gsap.fromTo(
+          lines,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.14,
+            ease: "power4.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 68%",
               once: true,
             },
           }
         );
-      }, section);
-      return () => ctx.revert();
-    });
+      }
 
-    return () => mm.revert();
+      // 3. Bio copy & links glide horizontally from right
+      if (bioGroupRef.current) {
+        gsap.fromTo(
+          bioGroupRef.current,
+          { x: 35, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.78,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: bioGroupRef.current,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      // 4. Live SVG signature draw-on scrubbed to scroll
+      sigPaths.forEach((path) => {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = `${len}`;
+        path.style.strokeDashoffset = `${len}`;
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 58%",
+            end: "bottom 72%",
+            scrub: 0.8,
+          },
+        });
+      });
+
+      // 5. Background topographic contour X-axis shift
+      if (topoDriftRef.current) {
+        gsap.fromTo(
+          topoDriftRef.current,
+          { x: -30 },
+          {
+            x: 30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+      }
+    }, section);
+
+    return () => ctx.revert();
   }, [reduce]);
 
   return (
     <section id="about" ref={sectionRef} className="about-section section-space">
-      <TopographicBackground position="absolute" lineColor="#b4b8a5" opacity={0.16} lines={8} />
+      <div ref={topoDriftRef} className="about-topo-drift" aria-hidden="true">
+        <TopographicBackground position="absolute" lineColor="#b4b8a5" opacity={0.16} lines={8} />
+      </div>
+
       <div className="shell about-stage">
         <div className="about-grid">
           <div className="scanner-column">
-            <div className="scanner-frame">
+            <div ref={shutterRef} className="scanner-frame">
               <span className="hud-bracket hud-tl" aria-hidden="true" />
               <span className="hud-bracket hud-tr" aria-hidden="true" />
               <span className="hud-bracket hud-bl" aria-hidden="true" />
               <span className="hud-bracket hud-br" aria-hidden="true" />
 
               <img
+                ref={portraitImgRef}
                 src={personalInfo.portrait}
                 alt="High-contrast monochrome portrait of Aravinda Amarasingha"
                 className="scanner-portrait-base"
@@ -131,23 +191,6 @@ export default function ScannerPortrait() {
                 height={1254}
                 loading="lazy"
               />
-
-              <div ref={scanGlowRef} className="scanner-revealed-layer" aria-hidden="true">
-                <img
-                  src={personalInfo.portrait}
-                  alt=""
-                  className="scanner-portrait-active"
-                  width={1254}
-                  height={1254}
-                  loading="lazy"
-                />
-              </div>
-
-              {!reduce && (
-                <div className="scanner-beam-track" aria-hidden="true">
-                  <div ref={scanLineRef} className="scanner-beam" />
-                </div>
-              )}
             </div>
           </div>
 
@@ -157,35 +200,61 @@ export default function ScannerPortrait() {
             </span>
 
             <h2 className="about-kinetic-statement">
-              <span className="statement-line">
-                {STATEMENT_LINE_1.map((word, idx) => (
-                  <span key={word}>
-                    <span className="kinetic-word">{word}</span>
-                    {idx < STATEMENT_LINE_1.length - 1 ? " " : ""}
-                  </span>
-                ))}
+              <span className="statement-line-mask">
+                <span
+                  ref={(el) => {
+                    lineRefs.current[0] = el;
+                  }}
+                  className="statement-line-inner"
+                >
+                  Strong systems.
+                </span>
               </span>
-              <br />
-              <span className="statement-line">
-                {STATEMENT_LINE_2.map((word, idx) => (
-                  <span key={word}>
-                    <span className="kinetic-word">{idx === 1 ? <em>{word}</em> : word}</span>
-                    {idx < STATEMENT_LINE_2.length - 1 ? " " : ""}
-                  </span>
-                ))}
+              <span className="statement-line-mask">
+                <span
+                  ref={(el) => {
+                    lineRefs.current[1] = el;
+                  }}
+                  className="statement-line-inner"
+                >
+                  Thoughtful <em>interfaces.</em>
+                </span>
               </span>
             </h2>
 
-            <div className="about-bottom-copy">
+            <div ref={bioGroupRef} className="about-bottom-copy">
               <p>
                 I’m a software engineer working with Java, relational databases and React. I care about the response
                 time of an API as much as the feedback someone gets when they press a button.
               </p>
 
               <div className="about-signature-row">
-                <span className="about-signature" aria-hidden="true">
-                  Aravinda A.
-                </span>
+                <div className="about-signature-svg-wrap" aria-label="Aravinda A.">
+                  <svg
+                    className="about-signature-svg"
+                    viewBox="0 0 340 86"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    {/* Calligraphic live-drawn signature path: "Aravinda A." */}
+                    <path
+                      ref={sigPathRef}
+                      d="M14 66 C26 24, 40 12, 46 64 M20 48 C34 45, 48 42, 62 46 C54 58, 66 64, 76 48 C82 38, 86 60, 95 46 C100 38, 108 62, 118 44 C122 52, 128 60, 134 46 M142 36 L142 58 M152 46 C158 34, 168 40, 166 58 C172 42, 184 36, 194 46 C198 52, 206 58, 214 44 C224 28, 224 58, 212 60 C204 61, 204 42, 218 44 C232 46, 240 58, 248 44 C254 34, 262 56, 270 46 M282 64 C290 28, 300 14, 306 62 M286 48 L310 44"
+                      stroke="#D2FF00"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      ref={sigFlourishRef}
+                      d="M10 74 C96 64, 204 62, 326 68"
+                      stroke="#B2C73A"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+
                 <div className="about-links">
                   <a
                     className="line-link"
