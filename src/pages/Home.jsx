@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, MapPin, Plus } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
-import { education, personalInfo, projects, skills } from '../mock';
+import { education, featuredProjects, personalInfo, projects, skills } from '../mock';
 import PortfolioHeader from '../components/PortfolioHeader';
 import ProjectCard from '../components/ProjectCard';
+import FeaturedProject from '../components/FeaturedProject';
 import WorkflowDiagram from '../components/WorkflowDiagram';
 import TopographicBackground from '../components/motion/TopographicBackground';
 import ParallaxLayer from '../components/motion/ParallaxLayer';
@@ -73,7 +74,9 @@ function Work() {
   return <section id="portfolio" className="work-section section-space">
     <div className="shell">
       <div className="section-heading"><RevealMask><h2>Selected <em>work.</em></h2></RevealMask>
-        <span className="micro section-note">{String(projects.length).padStart(2, '0')} projects</span></div>
+        <span className="micro section-note">{String(featuredProjects.length + projects.length).padStart(2, '0')} projects</span></div>
+      {featuredProjects.map(project => <FeaturedProject key={project.id} project={project} />)}
+      <h2 className="earlier-work-heading">More <em>projects.</em></h2>
       <div className="featured-grid">{projects.filter(p => p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
       <div className="archive-list">{projects.filter(p => !p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
     </div>

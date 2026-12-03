@@ -1,3 +1,61 @@
+export const featuredProjects = [
+  {
+    id: 'edupulse',
+    title: 'EduPulse',
+    category: 'Institute management platform',
+    description: 'One workspace for class schedules, student records, fee receipts and QR attendance across institute branches.',
+    previews: [
+      {
+        label: 'Landing page', url: 'https://www.eduplus.live',
+        image: '/assets/projects/eduplus-landing.webp', width: 1440, height: 900,
+        alt: 'EduPulse landing page with a classroom photograph beside its multi-branch platform introduction.',
+      },
+      {
+        label: 'Web app', url: 'https://app.eduplus.live',
+        image: '/assets/projects/eduplus-app.webp', width: 1440, height: 900,
+        alt: 'Public app entry page showing QR attendance, student profiles and class scheduling.',
+      },
+    ],
+  },
+  {
+    id: 'ndura',
+    title: 'Ndura',
+    category: 'Travel & mobility',
+    description: 'A Sri Lankan car hire website where travellers can explore vehicles, arrange a private driver and plan a trip.',
+    previews: [
+      {
+        label: 'Visit Ndura', url: 'https://www.ndura.lk',
+        image: '/assets/projects/ndura.webp', width: 1440, height: 900,
+        alt: 'Ndura homepage with its travel photography and car hire search.',
+      },
+    ],
+  },
+  {
+    id: 'vandor',
+    title: 'Vandor UI',
+    category: 'Open-source contribution',
+    description: 'I contributed three animated backgrounds to the component library. Explore the contour lines, flowing mesh and reactive dot grid in their live playgrounds.',
+    repository: 'https://github.com/vandordev/ui',
+    previews: [
+      {
+        label: 'SimplexTopo', url: 'https://vandor-ui.vercel.app/docs/backgrounds/simplex-topo',
+        image: '/assets/projects/simplex-topo.webp', width: 1340, height: 576,
+        alt: 'Thin elevation contours sweeping across the SimplexTopo playground.',
+      },
+      {
+        label: 'FluidMesh', url: 'https://vandor-ui.vercel.app/docs/backgrounds/fluid-mesh',
+        image: '/assets/projects/fluid-mesh.webp', width: 1340, height: 576,
+        alt: 'Soft, folded gradients across the FluidMesh playground.',
+      },
+      {
+        label: 'DotMatrix', url: 'https://vandor-ui.vercel.app/docs/backgrounds/dot-matrix',
+        image: '/assets/projects/dot-matrix.webp', width: 1340, height: 576,
+        alt: 'A regular grid of dots expanding and fading across the DotMatrix playground.',
+      },
+    ],
+  },
+];
+
 export const projects = [
   {
     id: 1,
