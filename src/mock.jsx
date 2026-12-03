@@ -131,6 +131,15 @@ export const skills = [
     items: ["Git & GitHub", "Docker", "Simple JWT", "Data Structures", "Algorithms"]
   },
   {
+    category: "Agent Skills",
+    items: [
+      "addyosmani/agent-skills",
+      "mattpocock/skills",
+      "Leonxlnx/taste-skill",
+      "obra/superpowers"
+    ]
+  },
+  {
     category: "Other Skills",
     items: ["Problem Solving", "Team Collaboration", "Technical Writing", "Agile"]
   }
@@ -324,6 +333,80 @@ CREATE INDEX idx_attendance_session
 
 ## Operating Principle
 Measure query cost, latency targets, and authorization boundaries before UI polish.`
+  },
+  {
+    path: "agent-skills/registry.md",
+    folder: "agent-skills",
+    name: "registry.md",
+    language: "MARKDOWN // AGENT SKILLS",
+    statusBadge: "M",
+    symbols: ["# Curated Agent Skills", "## Workflow Packs", "## Design & Code Quality"],
+    summary: "Curated AI engineering, TypeScript craftsmanship, UI taste, and multi-agent superpowers repositories.",
+    tags: ["Agent Skills", "Addy Osmani", "Matt Pocock", "Taste Skill", "Superpowers"],
+    code: `# Curated AI Coding Agent Skills Registry
+
+## Engineering Workflow & Craft
+- Addy Osmani Agent Skills: https://github.com/addyosmani/agent-skills
+  -> Web performance audits, accessibility checks, and production code review disciplines.
+- Matt Pocock Skills: https://github.com/mattpocock/skills
+  -> Strict TypeScript architecture, type safety guardrails, and refactor precision.
+
+## UI Taste & Anti-Slop Design
+- Leonxlnx Taste Skill: https://github.com/Leonxlnx/taste-skill
+  -> High-craft visual design systems, layout discipline, and anti-templated frontends.
+
+## Multi-Agent Delivery & Verification
+- Obra Superpowers: https://github.com/obra/superpowers/tree/main/skills
+  -> Structured planning, subagent execution, TDD, systematic debugging, and proof-before-claims.`
+  },
+  {
+    path: "agent-skills/superpowers.json",
+    folder: "agent-skills",
+    name: "superpowers.json",
+    language: "JSON // OBRA SUPERPOWERS",
+    statusBadge: "U",
+    symbols: ["superpowers.source", "superpowers.skills"],
+    summary: "Superpowers modular workflow skills including planning, debugging, TDD, and verification.",
+    tags: ["Superpowers", "Agent Workflows", "Verification", "TDD"],
+    code: `{
+  "source": "https://github.com/obra/superpowers/tree/main/skills",
+  "skills": [
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+  ]
+}`
+  },
+  {
+    path: "agent-skills/design-craft.md",
+    folder: "agent-skills",
+    name: "design-craft.md",
+    language: "MARKDOWN // TASTE & TS SKILLS",
+    statusBadge: "",
+    symbols: ["## Installed Packs", "## Verification Loop"],
+    summary: "Frontend taste rules, TypeScript cleanliness, and agent skill integration guidelines.",
+    tags: ["Taste Skill", "Addy Osmani", "Matt Pocock", "Verification"],
+    code: `# Frontend Taste & TypeScript Skill Configuration
+
+## Installed Packs
+1. Addy Osmani Agent Skills: https://github.com/addyosmani/agent-skills
+2. Matt Pocock TypeScript Skills: https://github.com/mattpocock/skills
+3. Leonxlnx Design Taste Skill: https://github.com/Leonxlnx/taste-skill
+4. Obra Superpowers Skills: https://github.com/obra/superpowers/tree/main/skills
+
+## Verification Loop
+- Verify live DOM rendering, contrast, and clean builds before closing any task.`
   }
 ];
 
