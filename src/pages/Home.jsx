@@ -76,9 +76,10 @@ function Work() {
       <div className="section-heading"><RevealMask><h2>Selected <em>work.</em></h2></RevealMask>
         <span className="micro section-note">{String(featuredProjects.length + projects.length).padStart(2, '0')} projects</span></div>
       {featuredProjects.map(project => <FeaturedProject key={project.id} project={project} />)}
-      <h2 className="earlier-work-heading">More <em>projects.</em></h2>
-      <div className="featured-grid">{projects.filter(p => p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
-      <div className="archive-list">{projects.filter(p => !p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
+      <h2 id="more-projects" className="earlier-work-heading">More <em>projects.</em></h2>
+      <div className="archive-list">
+        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
+      </div>
     </div>
   </section>;
 }

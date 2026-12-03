@@ -65,8 +65,23 @@ export const projects = [
     category: "Browser Extension",
     badge: "NEW",
     link: "https://github.com/AmareDev2k/summit-block",
-    docLink: "/summit-block/doc",
-    image: "/assets/projects/summit-block.png"
+    docLink: "/summit-block/doc"
+  },
+  {
+    id: 5,
+    title: "TalentSync — Online Job Board & Recruitment Portal",
+    description: "An end-to-end full-stack recruitment platform connecting job seekers with recruiting employers. Engineered with a secure Django REST Framework (DRF) backend, normalized PostgreSQL database, Simple JWT authentication, and a responsive React frontend. Features role-based access control (RBAC), employer applicant-tracking dashboards, multi-parameter job search with server-side pagination, and automated SMTP email notifications.",
+    technologies: ["React", "Django", "Django REST Framework", "PostgreSQL", "Simple JWT", "RBAC", "SMTP Mail"],
+    category: "Fullstack Application",
+    link: "https://github.com/AmareDev2k/talentsync-fullstack"
+  },
+  {
+    id: 6,
+    title: "Amare EDU — Learning Management System",
+    description: "A production-grade, feature-rich school and learning management platform built with Django. Engineered with multi-role access control (Superadmin, Lecturer, Student, Parent), academic course hierarchies, automated grade calculation with PDF transcript generation, an interactive timed quiz engine, Stripe & GoPay tuition payment processing, and full multi-language internationalization (i18n).",
+    technologies: ["Django", "Python", "Bootstrap 5", "Chart.js", "PostgreSQL", "Stripe API", "ReportLab"],
+    category: "Fullstack Platform",
+    link: "https://github.com/AmareDev2k/Amare-edu-lms"
   },
   {
     id: 2,
@@ -91,24 +106,6 @@ export const projects = [
     technologies: ["Spring Boot", "REST API", "Swagger UI", "Thymeleaf", "Bootstrap 5"],
     category: "Backend",
     link: "https://github.com/aravinda-dev2004/customer-sv"
-  },
-  {
-    id: 5,
-    title: "TalentSync — Online Job Board & Recruitment Portal",
-    description: "An end-to-end full-stack recruitment platform connecting job seekers with recruiting employers. Engineered with a secure Django REST Framework (DRF) backend, normalized PostgreSQL database, Simple JWT authentication, and a responsive React frontend. Features role-based access control (RBAC), employer applicant-tracking dashboards, multi-parameter job search with server-side pagination, and automated SMTP email notifications.",
-    technologies: ["React", "Django", "Django REST Framework", "PostgreSQL", "Simple JWT", "RBAC", "SMTP Mail"],
-    category: "Fullstack Application",
-    link: "https://github.com/AmareDev2k/talentsync-fullstack",
-    image: "/assets/projects/talentsync.png"
-  },
-  {
-    id: 6,
-    title: "Amare EDU — Learning Management System",
-    description: "A production-grade, feature-rich school and learning management platform built with Django. Engineered with multi-role access control (Superadmin, Lecturer, Student, Parent), academic course hierarchies, automated grade calculation with PDF transcript generation, an interactive timed quiz engine, Stripe & GoPay tuition payment processing, and full multi-language internationalization (i18n).",
-    technologies: ["Django", "Python", "Bootstrap 5", "Chart.js", "PostgreSQL", "Stripe API", "ReportLab"],
-    category: "Fullstack Platform",
-    link: "https://github.com/AmareDev2k/Amare-edu-lms",
-    image: "/assets/projects/amare-edu.png"
   }
 ];
 
