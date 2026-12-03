@@ -11,10 +11,11 @@ import TopographicBackground from '../components/motion/TopographicBackground';
 import ParallaxLayer from '../components/motion/ParallaxLayer';
 import ParallaxPortrait from '../components/motion/ParallaxPortrait';
 import useReducedMotionPreference from '../components/motion/useReducedMotionPreference';
-import { RevealMask, TraceLine, VelocityTicker } from '../components/motion/KineticPrimitives';
+import { RevealMask, TraceLine } from '../components/motion/KineticPrimitives';
+import LogoMarquee from '../components/ui/logo-marquee';
 import '../portfolio.css';
 
-const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'Nvidia'];
+const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'NVIDIA'];
 const workflow = [
   ['System design', 'Claude Opus', 'I map latency, scaling constraints and failure modes before committing to an architecture. The decisions go into an architecture decision record.'],
   ['Repository mapping', 'Gemini 3 Pro', 'I trace dependencies across services and check the impact of a change before starting a refactor.'],
@@ -153,7 +154,7 @@ export default function Home() {
     if (target) target.scrollIntoView({ behavior: 'instant' });
   }, [hash]);
   return <div className="portfolio"><PortfolioHeader /><main id="main-content">
-    <Hero /><VelocityTicker className="tool-ticker" items={tools} itemClassName="ticker-item" baseSpeed={1.1} />
+    <Hero /><LogoMarquee logos={tools} />
     <Work /><About /><Practice /><Background />
   </main><Footer /></div>;
 }
