@@ -1,69 +1,336 @@
-import { useEffect, useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, MapPin, Plus } from '@phosphor-icons/react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
-import { education, featuredProjects, personalInfo, projects, skills } from '../mock';
+import { featuredProjects, personalInfo, projects } from '../mock';
 import PortfolioHeader from '../components/PortfolioHeader';
 import ProjectCard from '../components/ProjectCard';
 import FeaturedProject from '../components/FeaturedProject';
-import WorkflowDiagram from '../components/WorkflowDiagram';
+import PracticeSection from '../components/PracticeSection';
+import InteractiveIdeStack from '../components/InteractiveIdeStack';
+import EducationTimeline from '../components/EducationTimeline';
+import FooterSection from '../components/FooterSection';
+import Preloader from '../components/motion/Preloader';
+import CustomCursor from '../components/motion/CustomCursor';
+import AsciiWaveDivider from '../components/motion/AsciiWaveDivider';
+import MagneticButton from '../components/motion/MagneticButton';
+import ScannerPortrait from '../components/motion/ScannerPortrait';
 import TopographicBackground from '../components/motion/TopographicBackground';
-import ParallaxLayer from '../components/motion/ParallaxLayer';
-import ParallaxPortrait from '../components/motion/ParallaxPortrait';
+import WireframeServerBackdrop from '../components/work/WireframeServerBackdrop';
 import useReducedMotionPreference from '../components/motion/useReducedMotionPreference';
-import { RevealMask, TraceLine } from '../components/motion/KineticPrimitives';
 import LogoMarquee from '../components/ui/logo-marquee';
 import '../portfolio.css';
 
-const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'NVIDIA'];
-const workflow = [
-  ['System design', 'Claude Opus', 'I map latency, scaling constraints and failure modes before committing to an architecture. The decisions go into an architecture decision record.'],
-  ['Repository mapping', 'Gemini 3 Pro', 'I trace dependencies across services and check the impact of a change before starting a refactor.'],
-  ['Prototyping', 'GitHub Copilot', 'I scaffold API contracts, schemas and repetitive boilerplate so I can test a working system early.'],
-  ['Verification', 'Manual review + Claude', 'I check authorization boundaries, inspect queries and review cost and performance before merging.'],
+gsap.registerPlugin(ScrollTrigger);
+
+const tools = [
+  'Java',
+  'Spring Boot',
+  'React',
+  'Python',
+  'Django',
+  'PostgreSQL',
+  'GitHub',
+  'Vercel',
+  'Supabase',
+  'OpenAI',
+  'Clerk',
+  'Turso',
+  'Claude',
+  'NVIDIA',
 ];
 
-function Hero() {
-  const scene = useRef(null);
-  const reduce = useReducedMotionPreference();
-  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end end'] });
-  const tilt = useSpring(0, { stiffness: 100, damping: 22 });
+const FIRST_NAME_CHARS = 'Aravinda'.split('');
+const LAST_NAME_CHARS = 'Amarasingha.'.split('');
 
-  function followPointer(event) {
-    if (reduce || event.pointerType !== 'mouse') return;
-    const bounds = scene.current.getBoundingClientRect();
-    tilt.set(((event.clientX - bounds.left) / bounds.width - .5) * 6);
-  }
+function Hero({ ready }) {
+  const sceneRef = useRef(null);
+  const namePlaneRef = useRef(null);
+  const portraitWrapRef = useRef(null);
+  const portraitTiltRef = useRef(null);
+  const signaturePathRef = useRef(null);
+  const signatureEchoRef = useRef(null);
+  const charRefs = useRef([]);
+  const reduce = useReducedMotionPreference();
+
+  // Staggered character reveal + GSAP ScrollTrigger parallax + SVG signature stroke draw
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    const chars = charRefs.current.filter(Boolean);
+    const sigPath = signaturePathRef.current;
+    const sigEcho = signatureEchoRef.current;
+
+    if (reduce) {
+      chars.forEach((c) => {
+        c.style.opacity = '1';
+        c.style.transform = 'none';
+      });
+      if (sigPath) sigPath.style.strokeDashoffset = '0';
+      if (sigEcho) sigEcho.style.strokeDashoffset = '0';
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      if (ready && chars.length) {
+        gsap.fromTo(
+          chars,
+          { yPercent: 112, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.028,
+            ease: 'power4.out',
+            clearProps: 'transform',
+          }
+        );
+      }
+
+      if (namePlaneRef.current) {
+        gsap.to(namePlaneRef.current, {
+          yPercent: -24,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: scene,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      if (portraitWrapRef.current) {
+        gsap.to(portraitWrapRef.current, {
+          yPercent: 14,
+          scale: 1.03,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: scene,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      [sigPath, sigEcho].forEach((path) => {
+        if (!path) return;
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = `${length}`;
+        path.style.strokeDashoffset = `${length}`;
+        path.style.opacity = '0';
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: scene,
+            start: 'top+=8 top',
+            end: 'bottom 35%',
+            scrub: 0.5,
+            onUpdate: (self) => {
+              path.style.opacity = self.progress > 0.01 ? '1' : '0';
+            },
+          },
+        });
+      });
+    }, scene);
+
+    return () => ctx.revert();
+  }, [ready, reduce]);
+
+  const handlePointerMove = (event) => {
+    if (reduce || event.pointerType !== 'mouse' || !sceneRef.current) return;
+    const bounds = sceneRef.current.getBoundingClientRect();
+    const rx = (event.clientX - bounds.left) / bounds.width;
+    const ry = (event.clientY - bounds.top) / bounds.height;
+
+    if (portraitTiltRef.current) {
+      const tiltY = (rx - 0.5) * 7;
+      const tiltX = (ry - 0.5) * -4;
+      portraitTiltRef.current.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+    }
+
+    if (portraitWrapRef.current) {
+      const pBounds = portraitWrapRef.current.getBoundingClientRect();
+      const px = ((event.clientX - pBounds.left) / Math.max(pBounds.width, 1)) * 100;
+      const py = ((event.clientY - pBounds.top) / Math.max(pBounds.height, 1)) * 100;
+      portraitWrapRef.current.style.setProperty('--spot-x', `${px.toFixed(1)}%`);
+      portraitWrapRef.current.style.setProperty('--spot-y', `${py.toFixed(1)}%`);
+      portraitWrapRef.current.dataset.hovered = 'true';
+    }
+  };
+
+  const handlePointerLeave = () => {
+    if (portraitTiltRef.current) {
+      portraitTiltRef.current.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    }
+    if (portraitWrapRef.current) {
+      delete portraitWrapRef.current.dataset.hovered;
+    }
+  };
+
+  const triggerCharWave = (activeIdx) => {
+    if (reduce) return;
+    charRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const dist = Math.abs(idx - activeIdx);
+      el.classList.toggle('is-led-peak', dist === 0);
+      el.classList.toggle('is-led-near', dist === 1);
+    });
+  };
+
+  const clearCharWave = () => {
+    charRefs.current.forEach((el) => {
+      el?.classList.remove('is-led-peak', 'is-led-near');
+    });
+  };
+
+  let charCursor = 0;
 
   return (
-    <section id="home" className="hero" ref={scene} onPointerMove={followPointer} onPointerLeave={() => tilt.set(0)}>
+    <section
+      id="home"
+      className="hero"
+      ref={sceneRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
       <div className="hero-surface">
-        <TopographicBackground position="absolute" scale={1.04} lines={9} opacity={0.21} lineWidth={1.1} />
+        <TopographicBackground
+          interactive
+          position="absolute"
+          scale={1.04}
+          lines={9}
+          opacity={0.22}
+          lineWidth={1.1}
+        />
+
+        {/* Scroll-drawn neon-lime accent SVG stroke */}
+        <svg
+          className="hero-signature-svg"
+          viewBox="0 0 1200 320"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            ref={signatureEchoRef}
+            d="M 40 245 C 210 110, 320 295, 515 160 C 660 60, 745 265, 920 135 C 1020 62, 1105 148, 1170 92"
+            stroke="#485136"
+            strokeOpacity="0.35"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path
+            ref={signaturePathRef}
+            d="M 40 245 C 210 110, 320 295, 515 160 C 660 60, 745 265, 920 135 C 1020 62, 1105 148, 1170 92"
+            stroke="#D2FF00"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+        </svg>
+
         <div className="hero-stage shell">
           <div className="hero-meta intro-rise">
-            <span className="eyebrow"><span className="status-dot" /> Full-stack developer</span>
-            <span className="eyebrow hero-location"><MapPin weight="fill" /> Sri Lanka</span>
+            <span className="eyebrow">
+              <span className="status-dot" /> Full-stack developer
+            </span>
           </div>
-          <ParallaxLayer className="hero-name-plane" distance={12}>
-            <h1 className="hero-title"><span>Aravinda</span>{' '}<em>Amarasingha.</em></h1>
-          </ParallaxLayer>
+
+          <div ref={namePlaneRef} className="hero-name-plane">
+            <h1 className="hero-title" onMouseLeave={clearCharWave}>
+              <span aria-label="Aravinda">
+                {FIRST_NAME_CHARS.map((ch) => {
+                  const idx = charCursor++;
+                  return (
+                    <span
+                      key={`f-${idx}`}
+                      ref={(el) => {
+                        charRefs.current[idx] = el;
+                      }}
+                      className="hero-char"
+                      data-char={ch}
+                      onMouseEnter={() => triggerCharWave(idx)}
+                    >
+                      {ch}
+                    </span>
+                  );
+                })}
+              </span>{' '}
+              <em aria-label="Amarasingha.">
+                {LAST_NAME_CHARS.map((ch) => {
+                  const idx = charCursor++;
+                  return (
+                    <span
+                      key={`l-${idx}`}
+                      ref={(el) => {
+                        charRefs.current[idx] = el;
+                      }}
+                      className="hero-char hero-char-italic"
+                      data-char={ch}
+                      onMouseEnter={() => triggerCharWave(idx)}
+                    >
+                      {ch}
+                    </span>
+                  );
+                })}
+              </em>
+            </h1>
+          </div>
+
           <figure className="hero-portrait">
-            <motion.div className="portrait-tilt" style={{ rotateY: reduce ? 0 : tilt }}>
-              <ParallaxPortrait className="portrait-window" progress={scrollYProgress} src={personalInfo.portrait} alt="Portrait of Aravinda Amarasingha" />
-            </motion.div>
+            <div ref={portraitTiltRef} className="portrait-tilt">
+              <div ref={portraitWrapRef} className="portrait-window">
+                <img
+                  src={personalInfo.portrait}
+                  alt="Portrait of Aravinda Amarasingha"
+                  width={1254}
+                  height={1254}
+                  fetchPriority="high"
+                />
+                <div className="portrait-spotlight" aria-hidden="true" />
+                <div className="portrait-reticle" aria-hidden="true">
+                  <span className="reticle-corner reticle-tl" />
+                  <span className="reticle-corner reticle-tr" />
+                  <span className="reticle-corner reticle-bl" />
+                  <span className="reticle-corner reticle-br" />
+                </div>
+              </div>
+            </div>
           </figure>
-          <p className="hero-intro intro-rise">I build Java backends, web applications and the interfaces that bring them together.</p>
+
+          <p className="hero-intro intro-rise">
+            I build Java backends, web applications and the interfaces that bring them together.
+          </p>
           <div className="hero-actions intro-rise">
-            <a className="signal-btn" href="#portfolio">Explore projects <ArrowDownRight weight="bold" /></a>
-            <a className="line-link" href="#about">About me <ArrowDown size={15} /></a>
+            <MagneticButton as="a" className="signal-btn" href="#portfolio" strength={0.3}>
+              Explore projects <ArrowDownRight weight="bold" aria-hidden="true" />
+            </MagneticButton>
+            <a className="line-link" href="#about" data-cursor="interactive">
+              About me <ArrowDown size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
+
         <div className="hero-foot shell">
-          <Link to="/summit-block/doc" className="featured-ticket">
+          <Link
+            to="/summit-block/doc"
+            className="featured-ticket"
+            data-cursor="badge"
+            data-cursor-label="READ"
+            data-cursor-tone="lime"
+          >
             <img src="/assets/summit-block/icon-128.png" alt="" width="38" height="38" />
-            <span><small className="micro">Featured build</small><strong>Summit Block</strong></span><ArrowUpRight />
+            <span>
+              <small className="micro">Featured build</small>
+              <strong>Summit Block</strong>
+            </span>
+            <ArrowUpRight aria-hidden="true" />
           </Link>
-          <a className="scroll-cue micro" href="#portfolio"><span className="scroll-line" aria-hidden="true" /> Scroll to explore <ArrowDown /></a>
         </div>
       </div>
     </section>
@@ -71,90 +338,77 @@ function Hero() {
 }
 
 function Work() {
-  return <section id="portfolio" className="work-section section-space">
-    <div className="shell">
-      <div className="section-heading"><RevealMask><h2>Selected <em>work.</em></h2></RevealMask>
-        <span className="micro section-note">{String(featuredProjects.length + projects.length).padStart(2, '0')} projects</span></div>
-      {featuredProjects.map(project => <FeaturedProject key={project.id} project={project} />)}
-      <h2 id="more-projects" className="earlier-work-heading">More <em>projects.</em></h2>
-      <div className="archive-list">
-        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
-      </div>
-    </div>
-  </section>;
-}
+  const workRef = useRef(null);
 
-function About() {
-  return <section id="about" className="about-section section-space">
-    <TopographicBackground position="absolute" lineColor="#b4b8a5" opacity={0.19} lines={8} />
-    <div className="shell about-inner"><span className="eyebrow"><span className="short-rule" /> About me</span>
-      <RevealMask><h2>Strong systems.<br />Thoughtful <em>interfaces.</em></h2></RevealMask>
-      <div className="about-bottom">
-        <span className="about-signature" aria-hidden="true">Aravinda A.</span>
-        <div><p>I’m a software engineer working with Java, relational databases and React. I care about the response time of an API as much as the feedback someone gets when they press a button.</p>
-          <div className="about-links"><a className="line-link" href={personalInfo.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
-            <a className="line-link" href={personalInfo.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a></div></div>
-      </div>
-    </div>
-  </section>;
-}
+  return (
+    <section id="portfolio" ref={workRef} className="work-section section-space">
+      <WireframeServerBackdrop triggerRef={workRef} />
+      <div className="shell work-content-layer">
+        <div className="section-heading">
+          <h2>
+            Selected <em>work.</em>
+          </h2>
+          <span className="micro section-note">
+            {String(featuredProjects.length + projects.length).padStart(2, '0')} projects
+          </span>
+        </div>
 
-function Practice() {
-  return <section id="workflow" className="practice-section section-space">
-    <div className="shell split-section">
-      <div className="split-heading"><RevealMask><h2>How I <em>work.</em></h2></RevealMask>
-        <p>From the first architecture sketch to the final code review.</p></div>
-      <div className="process-list">{workflow.map(([title, model, description], index) =>
-        <RevealMask key={title}><article className="process-row"><span className="process-number">{String(index + 1).padStart(2, '0')}</span>
-          <div><span className="micro">{model}</span><h3>{title}</h3><p>{description}</p></div></article></RevealMask>)}
-        <details className="workflow-detail"><summary>View engineering workflow <Plus /></summary><WorkflowDiagram /></details>
-      </div>
-    </div>
-  </section>;
-}
+        {featuredProjects.map((project) => (
+          <FeaturedProject key={project.id} project={project} />
+        ))}
 
-function Background() {
-  return <>
-    <section id="services" className="stack-section section-space"><div className="shell">
-      <RevealMask><h2>Technical <em>stack.</em></h2></RevealMask>
-      <div className="stack-grid">{skills.map(group => <div key={group.category}><h3 className="micro">{group.category}</h3>
-        <p>{group.items.join(' / ')}</p></div>)}</div>
-    </div></section>
-    <section id="education" className="education-section section-space"><div className="shell split-section">
-      <div className="split-heading"><RevealMask><h2>My <em>education.</em></h2></RevealMask></div>
-      <div>{education.map(edu => <RevealMask key={edu.id}><article className="education-row">
-        <span className="micro">{edu.period}</span><h3>{edu.degree}</h3><strong>{edu.institution}</strong><p>{edu.description}</p>
-      </article></RevealMask>)}</div>
-    </div></section>
-  </>;
-}
+        <div className="earlier-work-header">
+          <h2 id="more-projects" className="earlier-work-heading">
+            More <em>projects.</em>
+          </h2>
+        </div>
 
-function Footer() {
-  return <footer id="contact" className="contact-section">
-    <div className="footer-panel"><div className="shell">
-      <div className="eyebrow"><span className="status-dot" /> Open to collaborations</div>
-      <RevealMask><h2>Get in <em>touch.</em></h2></RevealMask>
-      <p>For software engineering roles, backend projects and technical discussions.</p>
-      <a className="footer-email" href={'mailto:' + personalInfo.email}>{personalInfo.email}<ArrowUpRight /></a>
-      <TraceLine className="footer-trace" />
-      <div className="footer-links">
-        {[['GitHub', personalInfo.github], ['LinkedIn', personalInfo.linkedin], ['Buy Me a Coffee', personalInfo.buyMeACoffee], ['Patreon', personalInfo.patreon]].map(([label, href]) =>
-          <a key={label} className="line-link" href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRight /></a>)}
+        <div className="archive-grid">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
       </div>
-      <div className="footer-base"><span>© {new Date().getFullYear()} {personalInfo.name}</span><a href="#home">Back to top <ArrowUp /></a></div>
-    </div></div>
-  </footer>;
+    </section>
+  );
 }
 
 export default function Home() {
   const { hash } = useLocation();
+  const [preloaderDone, setPreloaderDone] = useState(false);
+
   useEffect(() => {
     document.title = 'Aravinda Amarasingha | Full-stack Developer';
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView({ behavior: 'instant' });
   }, [hash]);
-  return <div className="portfolio"><PortfolioHeader /><main id="main-content">
-    <Hero /><LogoMarquee logos={tools} />
-    <Work /><About /><Practice /><Background />
-  </main><Footer /></div>;
+
+  useEffect(() => {
+    if (preloaderDone) {
+      ScrollTrigger.refresh();
+    }
+  }, [preloaderDone]);
+
+  return (
+    <div className="portfolio">
+      <Preloader onComplete={() => setPreloaderDone(true)} />
+      <CustomCursor />
+      <PortfolioHeader />
+      <main id="main-content">
+        <Hero ready={preloaderDone} />
+        <AsciiWaveDivider topColor="#F4F4F0" bottomColor="#11130F" seed={1.3} />
+        <LogoMarquee logos={tools} />
+        <Work />
+        <ScannerPortrait />
+        <AsciiWaveDivider topColor="#161813" bottomColor="#F4F4F0" seed={2.8} />
+        <PracticeSection />
+        <AsciiWaveDivider topColor="#F4F4F0" bottomColor="#161813" seed={4.4} />
+        <InteractiveIdeStack />
+        <AsciiWaveDivider topColor="#161813" bottomColor="#F4F4F0" seed={6.1} />
+        <EducationTimeline />
+        <AsciiWaveDivider topColor="#F4F4F0" bottomColor="#11130F" seed={7.9} />
+      </main>
+      <FooterSection />
+    </div>
+  );
 }
