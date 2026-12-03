@@ -12,7 +12,6 @@ import ParallaxLayer from '../components/motion/ParallaxLayer';
 import ParallaxPortrait from '../components/motion/ParallaxPortrait';
 import useReducedMotionPreference from '../components/motion/useReducedMotionPreference';
 import { RevealMask, TraceLine, VelocityTicker } from '../components/motion/KineticPrimitives';
-import heroPortrait from '../../assets/my.png';
 import '../portfolio.css';
 
 const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'Nvidia'];
@@ -49,7 +48,7 @@ function Hero() {
           </ParallaxLayer>
           <figure className="hero-portrait">
             <motion.div className="portrait-tilt" style={{ rotateY: reduce ? 0 : tilt }}>
-              <ParallaxPortrait className="portrait-window" progress={scrollYProgress} src={heroPortrait} alt="Portrait of Aravinda Amarasingha" />
+              <ParallaxPortrait className="portrait-window" progress={scrollYProgress} src={personalInfo.portrait} alt="Portrait of Aravinda Amarasingha" />
             </motion.div>
           </figure>
           <p className="hero-intro intro-rise">I build Java backends, web applications and the interfaces that bring them together.</p>

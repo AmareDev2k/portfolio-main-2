@@ -7,12 +7,12 @@ export const featuredProjects = [
     previews: [
       {
         label: 'Landing page', url: 'https://www.eduplus.live',
-        image: '/assets/projects/eduplus-landing.webp', width: 1440, height: 900,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/eduplus-landing.webp', width: 1440, height: 900,
         alt: 'EduPulse landing page with a classroom photograph beside its multi-branch platform introduction.',
       },
       {
         label: 'Web app', url: 'https://app.eduplus.live',
-        image: '/assets/projects/eduplus-app.webp', width: 1440, height: 900,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/eduplus-app.webp', width: 1440, height: 900,
         alt: 'Public app entry page showing QR attendance, student profiles and class scheduling.',
       },
     ],
@@ -25,7 +25,7 @@ export const featuredProjects = [
     previews: [
       {
         label: 'Visit Ndura', url: 'https://www.ndura.lk',
-        image: '/assets/projects/ndura.webp', width: 1440, height: 900,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293687/ndura.webp', width: 1440, height: 900,
         alt: 'Ndura homepage with its travel photography and car hire search.',
       },
     ],
@@ -39,17 +39,17 @@ export const featuredProjects = [
     previews: [
       {
         label: 'SimplexTopo', url: 'https://vandor-ui.vercel.app/docs/backgrounds/simplex-topo',
-        image: '/assets/projects/simplex-topo.webp', width: 1340, height: 576,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/simplex-topo.webp', width: 1340, height: 576,
         alt: 'Thin elevation contours sweeping across the SimplexTopo playground.',
       },
       {
         label: 'FluidMesh', url: 'https://vandor-ui.vercel.app/docs/backgrounds/fluid-mesh',
-        image: '/assets/projects/fluid-mesh.webp', width: 1340, height: 576,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293685/fluid-mesh.webp', width: 1340, height: 576,
         alt: 'Soft, folded gradients across the FluidMesh playground.',
       },
       {
         label: 'DotMatrix', url: 'https://vandor-ui.vercel.app/docs/backgrounds/dot-matrix',
-        image: '/assets/projects/dot-matrix.webp', width: 1340, height: 576,
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293685/dot-matrix.webp', width: 1340, height: 576,
         alt: 'A regular grid of dots expanding and fading across the DotMatrix playground.',
       },
     ],
@@ -161,6 +161,7 @@ export const education = [
 ];
 
 export const personalInfo = {
+  portrait: "https://res.cloudinary.com/kbvh7thv/image/upload/v1796293763/my.png",
   name: "Aravinda Amarasingha",
   title: "Full Stack Developer | Java Specialist",
   tagline: "Building Strong Fundamentals in Java, Databases & Backend Development",
