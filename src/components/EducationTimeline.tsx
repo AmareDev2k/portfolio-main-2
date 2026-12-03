@@ -9,33 +9,63 @@ import useReducedMotionPreference from "./motion/useReducedMotionPreference";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Vertical education timeline with a GSAP ScrollTrigger neon-lime progress
- * spine that draws downward, lighting up each institution milestone node.
+ * Chapter 07 — My Education (Horizontal Editorial Sweep):
+ * - Heading wipes in horizontally left-to-right
+ * - Connecting timeline spine draws cleanly via scaleY scrubbed to scroll
+ * - Each entry alternates/sequences horizontally (left title/institution vs right details/dates)
  */
 export default function EducationTimeline() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const headingRef = useRef<HTMLDivElement | null>(null);
   const progressLineRef = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotionPreference();
 
   useEffect(() => {
     const section = sectionRef.current;
     const line = progressLineRef.current;
+    const heading = headingRef.current;
     if (!section || !line) return;
 
     const nodes = Array.from(section.querySelectorAll<HTMLElement>(".edu-node"));
-    const cards = Array.from(section.querySelectorAll<HTMLElement>(".edu-card"));
+    const items = Array.from(section.querySelectorAll<HTMLElement>(".edu-item"));
 
     if (reduce) {
+      if (heading) {
+        heading.style.clipPath = "inset(0 0% 0 0)";
+        heading.style.opacity = "1";
+        heading.style.transform = "none";
+      }
       line.style.transform = "scaleY(1)";
       nodes.forEach((n) => n.classList.add("is-lit"));
-      cards.forEach((c) => {
-        c.style.opacity = "1";
-        c.style.transform = "none";
+      items.forEach((el) => {
+        el.querySelectorAll<HTMLElement>(".edu-left-col, .edu-right-col").forEach((col) => {
+          col.style.opacity = "1";
+          col.style.transform = "none";
+        });
       });
       return;
     }
 
     const ctx = gsap.context(() => {
+      if (heading) {
+        gsap.fromTo(
+          heading,
+          { clipPath: "inset(0 100% 0 0)", x: -36, opacity: 0 },
+          {
+            clipPath: "inset(0 0% 0 0)",
+            x: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: "power4.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+      }
+
       gsap.fromTo(
         line,
         { scaleY: 0 },
@@ -46,30 +76,41 @@ export default function EducationTimeline() {
             trigger: ".edu-timeline",
             start: "top 72%",
             end: "bottom 68%",
-            scrub: 0.4,
+            scrub: 0.5,
           },
         }
       );
 
-      cards.forEach((card, idx) => {
+      items.forEach((item, idx) => {
         const node = nodes[idx];
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 26 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            delay: idx * 0.06,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 78%",
-              onEnter: () => node?.classList.add("is-lit"),
-              onLeaveBack: () => node?.classList.remove("is-lit"),
-            },
-          }
-        );
+        const leftCol = item.querySelector<HTMLElement>(".edu-left-col");
+        const rightCol = item.querySelector<HTMLElement>(".edu-right-col");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: item,
+            start: "top 80%",
+            onEnter: () => node?.classList.add("is-lit"),
+            onLeaveBack: () => node?.classList.remove("is-lit"),
+          },
+        });
+
+        if (leftCol) {
+          tl.fromTo(
+            leftCol,
+            { x: -45, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+            0
+          );
+        }
+        if (rightCol) {
+          tl.fromTo(
+            rightCol,
+            { x: 45, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+            0.08
+          );
+        }
       });
     }, section);
 
@@ -79,7 +120,7 @@ export default function EducationTimeline() {
   return (
     <section id="education" ref={sectionRef} className="education-section section-space">
       <div className="shell split-section">
-        <div className="split-heading">
+        <div ref={headingRef} className="split-heading">
           <h2>
             My <em>education.</em>
           </h2>
@@ -98,13 +139,19 @@ export default function EducationTimeline() {
                   <span className="edu-node-core" />
                 </span>
                 <article className="edu-card education-row">
-                  <div className="edu-card-top">
-                    <span className="micro">{edu.period}</span>
-                    <span className="edu-step micro">0{index + 1}</span>
+                  <div className="edu-split-row">
+                    <div className="edu-left-col">
+                      <h3>{edu.degree}</h3>
+                      <strong>{edu.institution}</strong>
+                    </div>
+                    <div className="edu-right-col">
+                      <div className="edu-card-top">
+                        <span className="micro">{edu.period}</span>
+                        <span className="edu-step micro">0{index + 1}</span>
+                      </div>
+                      <p>{edu.description}</p>
+                    </div>
                   </div>
-                  <h3>{edu.degree}</h3>
-                  <strong>{edu.institution}</strong>
-                  <p>{edu.description}</p>
                 </article>
               </li>
             ))}

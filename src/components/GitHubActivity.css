@@ -1,0 +1,119 @@
+.contribution-section {
+  margin-top: clamp(56px, 7vw, 108px);
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.activity-heading, .activity-toolbar, .activity-caption, .activity-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.activity-heading { margin-bottom: clamp(18px, 2vw, 30px); }
+.activity-heading h3 { font: 800 clamp(38px, 4.6vw, 76px)/1.12 var(--display); letter-spacing: -.035em; text-transform: uppercase; }
+.activity-heading em { color: var(--olive); font: italic 500 .8em/1.1 var(--serif); letter-spacing: -.07em; text-transform: lowercase; }
+
+.activity-panel {
+  container-type: inline-size;
+  color-scheme: dark;
+  padding: clamp(18px, 2.6vw, 42px);
+  background-color: var(--night);
+  color: var(--paper);
+  border-radius: 6px;
+}
+
+.activity-toolbar { padding-bottom: 16px; border-bottom: 1px solid #3a4032; }
+.activity-toolbar > span, .activity-legend, .activity-axis, .activity-caption, .activity-year, .activity-offline {
+  font: 500 .72rem/1.4 var(--mono);
+}
+.activity-toolbar > span { display: inline-flex; align-items: center; gap: 10px; color: var(--fog); text-transform: uppercase; letter-spacing: .08em; }
+.activity-toolbar > span svg { width: 22px; height: 22px; color: var(--moss); }
+.activity-year { position: relative; }
+.activity-year select {
+  appearance: none;
+  color: var(--paper);
+  background: #23271e;
+  border: 1px solid #4d5540;
+  border-radius: 4px;
+  padding: 8px 31px 8px 12px;
+  font: inherit;
+}
+.activity-year svg { pointer-events: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--moss); }
+
+.activity-body { display: grid; grid-template-columns: minmax(155px, .76fr) minmax(0, 3fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding-top: clamp(22px, 2.4vw, 40px); }
+.activity-summary { display: grid; gap: 24px; }
+.activity-total { display: block; color: var(--signal); font: 800 clamp(68px, 7.5vw, 122px)/.84 var(--display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.activity-count-label { display: block; margin-top: 9px; color: var(--fog); font-size: .88rem; }
+.activity-stats { display: flex; gap: clamp(16px, 2vw, 30px); margin: 0; }
+.activity-stats > div { display: flex; flex-direction: column-reverse; }
+.activity-stats dt { color: #bdc5ad; font-size: .73rem; white-space: nowrap; }
+.activity-stats dd { margin: 0; font: 700 1.55rem/1.15 var(--display); }
+.activity-stats small { font-size: .65em; }
+.activity-chart { min-width: 0; }
+.activity-heatmap, .activity-month { display: grid; align-items: center; gap: clamp(2px, .28cqw, 5px); }
+.activity-axis { color: #c3cbb6; font-size: .62rem; }
+.activity-month-label { padding-bottom: 5px; }
+.activity-cell, .activity-legend i { background: var(--cell-fill); border-radius: 2px; }
+.activity-panel [data-level="0"] { --cell-fill: #2b3026; }
+.activity-panel [data-level="1"] { --cell-fill: #4a5a32; }
+.activity-panel [data-level="2"] { --cell-fill: #899d4d; }
+.activity-panel [data-level="3"] { --cell-fill: var(--moss); }
+.activity-panel [data-level="4"] { --cell-fill: var(--signal); }
+.activity-cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  min-width: 0;
+  color: var(--paper);
+  border: 0;
+}
+.activity-cell:disabled { background: transparent; box-shadow: inset 0 0 0 1px #30362a; color: #858c7d; }
+.activity-cell[aria-pressed="true"], .activity-cell:enabled:hover { outline: 1px solid var(--paper); outline-offset: 1px; }
+.activity-panel .activity-cell:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+.activity-caption { flex-wrap: wrap; margin-top: 16px; color: #bdc5ad; font-size: .68rem; }
+.activity-readout { display: flex; gap: .8em; align-items: center; }
+.activity-readout time { color: var(--paper); }
+.activity-readout span { padding-left: .8em; border-left: 1px solid #566044; }
+.activity-legend { display: inline-flex; gap: 4px; align-items: center; font-size: .62rem; }
+.activity-legend i { width: 9px; height: 9px; }
+.activity-legend i:first-of-type { margin-left: 3px; }
+.activity-legend i:last-of-type { margin-right: 3px; }
+.activity-offline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; color: var(--fog); }
+.activity-offline button { color: var(--signal); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 721px) and (max-width: 1040px) {
+  .activity-body { grid-template-columns: 1fr; }
+  .activity-summary { display: flex; gap: 40px; align-items: end; }
+}
+
+@media (max-width: 720px) {
+  .activity-heading { align-items: baseline; flex-wrap: wrap; gap: 8px 14px; }
+  .activity-heading .line-link { font-size: .75rem; }
+  .activity-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .activity-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; }
+  .activity-total { font-size: 66px; }
+  .activity-stats { gap: 14px; }
+  .activity-stats dt { font-size: .67rem; }
+  .activity-count-label { font-size: .78rem; }
+  .activity-month-nav { margin-bottom: 10px; }
+  .activity-month-nav strong { font: 700 1.5rem/1 var(--display); }
+  .activity-month-nav > div { display: flex; gap: 4px; }
+  .activity-month-nav button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #4d5540; border-radius: 4px; }
+  .activity-month-nav button:disabled { opacity: .3; }
+  .activity-month { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+  .activity-month .activity-axis { margin-bottom: 4px; }
+  .activity-month .activity-cell { aspect-ratio: auto; min-height: clamp(34px, 10vw, 46px); font: 500 .72rem/1 var(--mono); }
+  .activity-month [data-level="2"], .activity-month [data-level="3"], .activity-month [data-level="4"] { color: var(--night); }
+  .activity-caption { gap: 7px 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .activity-heatmap, .activity-month { animation: calendar-appear .45s var(--ease-snap) both; }
+  @keyframes calendar-appear {
+    from { opacity: .4; clip-path: inset(0 70% 0 0); }
+    to { opacity: 1; clip-path: inset(-4px); }
+  }
+}

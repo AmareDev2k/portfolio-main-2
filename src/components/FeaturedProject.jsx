@@ -1,16 +1,26 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
-import { RevealMask } from './motion/KineticPrimitives';
 import AsciiDecodePreview from './work/AsciiDecodePreview';
 
 export default function FeaturedProject({ project }) {
-  const { title, category, description, previews, repository } = project;
+  const { title, category, description, previews, repository, year, role, stack, liveStatus } = project;
   const [hoveredUrl, setHoveredUrl] = useState(null);
+  const hudRef = useRef(null);
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse' || !hudRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rawX = e.clientX - rect.left + 48;
+    const clampedX = Math.min(rawX, Math.max(16, rect.width - 260));
+    const y = Math.max(16, e.clientY - rect.top - 22);
+    hudRef.current.style.transform = `translate3d(${clampedX}px, ${y}px, 0)`;
+  };
 
   return (
     <article
       className={'work-entry work-entry-' + project.id}
       aria-labelledby={'work-' + project.id}
+      onPointerMove={handlePointerMove}
       onPointerLeave={() => setHoveredUrl(null)}
     >
       <header className="work-entry-heading">
@@ -35,10 +45,10 @@ export default function FeaturedProject({ project }) {
       </header>
 
       <div className="work-previews">
-        {previews.map(({ label, url, image, alt, width, height }) => {
+        {previews.map(({ label, url, image, alt, width, height }, previewIdx) => {
           const isHovered = hoveredUrl === url;
           return (
-            <RevealMask key={url}>
+            <div key={url} className="work-preview-depth" data-preview-idx={previewIdx}>
               <a
                 className="work-preview"
                 href={url}
@@ -69,11 +79,34 @@ export default function FeaturedProject({ project }) {
                   </figcaption>
                 </figure>
               </a>
-            </RevealMask>
+            </div>
           );
         })}
       </div>
 
+      {/* Floating Monospace Metadata HUD on desktop hover */}
+      <div
+        ref={hudRef}
+        className={`work-hud-card micro${hoveredUrl ? ' is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        <div className="work-hud-row">
+          <span>YEAR</span>
+          <strong>{year || '2026'}</strong>
+        </div>
+        <div className="work-hud-row">
+          <span>ROLE</span>
+          <strong>{role || 'Full-Stack'}</strong>
+        </div>
+        <div className="work-hud-row">
+          <span>STACK</span>
+          <strong>{(stack || []).join(' / ')}</strong>
+        </div>
+        <div className="work-hud-row work-hud-status">
+          <span>LIVE_STATUS</span>
+          <strong>{liveStatus || 'LIVE'}</strong>
+        </div>
+      </div>
     </article>
   );
 }

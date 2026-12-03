@@ -55,9 +55,9 @@ export default function AsciiWaveDivider({
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth || window.innerWidth;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(canvas.width / Math.max(width, 1), 0, 0, canvas.height / Math.max(height, 1), 0, 0);
       drawFrame(performance.now());
     };
 
@@ -91,21 +91,25 @@ export default function AsciiWaveDivider({
         horizonY[c] = Math.round((ratio * height) / 6) * 6;
       }
 
+      ctx.clearRect(0, 0, width, height);
+
       // Top section background
-      ctx.fillStyle = topColor;
-      ctx.fillRect(0, 0, width, height);
+      if (topColor !== "transparent") {
+        ctx.fillStyle = topColor;
+        ctx.fillRect(0, -2, width, height + 4);
+      }
 
       // Stepped bottom section fill matching the jagged horizon
       ctx.fillStyle = bottomColor;
       ctx.beginPath();
-      ctx.moveTo(0, height);
+      ctx.moveTo(-2, height + 3);
       for (let c = 0; c < cols; c++) {
         const x = c * cellW;
         const y = horizonY[c];
         ctx.lineTo(x, y);
         ctx.lineTo(x + cellW, y);
       }
-      ctx.lineTo(width + cellW, height);
+      ctx.lineTo(width + cellW + 2, height + 3);
       ctx.closePath();
       ctx.fill();
 
@@ -222,10 +226,19 @@ export default function AsciiWaveDivider({
     };
   }, [topColor, bottomColor, accentColor, mutedColor, seed, height, reduce]);
 
+  const wrapperBackground =
+    topColor === "transparent"
+      ? "transparent"
+      : `linear-gradient(to bottom, ${topColor} 0%, ${topColor} 48%, ${bottomColor} 52%, ${bottomColor} 100%)`;
+
   return (
     <div
       className={`ascii-wave-divider ${className}`}
-      style={{ height: `${height}px`, backgroundColor: topColor }}
+      style={{
+        height: `${height}px`,
+        background: wrapperBackground,
+        marginBlock: topColor === "transparent" ? undefined : "-1px",
+      }}
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="ascii-wave-canvas" />

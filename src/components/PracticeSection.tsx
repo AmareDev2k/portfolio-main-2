@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Plus } from "@phosphor-icons/react";
 import WorkflowCanvas from "./WorkflowCanvas";
 import WorkflowDiagram from "./WorkflowDiagram";
+import GitHubActivity from "./GitHubActivity";
 import useReducedMotionPreference from "./motion/useReducedMotionPreference";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,36 +35,79 @@ const workflow = [
 ];
 
 /**
- * Sticky split-screen engineering workflow:
- * - Left column stays pinned with live step indicator (`01`..`04`)
- * - Right column pairs the generative morphing canvas with interactive numbered rows
+ * Chapter 05 — How I Work:
+ * - Sticky left rail with slot-machine vertical flip on ACTIVE STAGE transitions
+ * - Right column generative canvas header sweep + horizontal stage slide-ins (x: 56px -> 0)
  */
 export default function PracticeSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const slotNumRef = useRef<HTMLSpanElement | null>(null);
+  const slotTitleRef = useRef<HTMLSpanElement | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [sweepKey, setSweepKey] = useState(0);
   const reduce = useReducedMotionPreference();
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || reduce) return;
+    if (!section) return;
 
     const rows = Array.from(section.querySelectorAll<HTMLElement>(".process-row"));
     if (!rows.length) return;
 
-    const triggers = rows.map((row, idx) =>
-      ScrollTrigger.create({
-        trigger: row,
-        start: "top 58%",
-        end: "bottom 42%",
-        onEnter: () => setActiveStep(idx),
-        onEnterBack: () => setActiveStep(idx),
-      })
-    );
+    if (reduce) {
+      rows.forEach((row) => {
+        row.style.opacity = "1";
+        row.style.transform = "none";
+      });
+      return;
+    }
 
-    return () => {
-      triggers.forEach((st) => st.kill());
-    };
+    const ctx = gsap.context(() => {
+      rows.forEach((row, idx) => {
+        // Horizontal stage glide into alignment on scroll focus
+        gsap.fromTo(
+          row,
+          { x: 56, opacity: 0.35 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.68,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: row,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 58%",
+          end: "bottom 42%",
+          onEnter: () => setActiveStep(idx),
+          onEnterBack: () => setActiveStep(idx),
+        });
+      });
+    }, section);
+
+    return () => ctx.revert();
   }, [reduce]);
+
+  // Slot-machine vertical text flip + canvas header highlight sweep on stage change
+  useEffect(() => {
+    setSweepKey((k) => k + 1);
+    if (reduce) return;
+
+    const targets = [slotNumRef.current, slotTitleRef.current].filter(Boolean);
+    if (targets.length) {
+      gsap.fromTo(
+        targets,
+        { yPercent: 105, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.32, stagger: 0.04, ease: "power3.out" }
+      );
+    }
+  }, [activeStep, reduce]);
 
   const activeTitle = workflow[activeStep]?.[0] ?? workflow[0][0];
 
@@ -77,18 +121,27 @@ export default function PracticeSection() {
           <p>From the first architecture sketch to the final code review.</p>
 
           <div className="workflow-active-indicator" aria-live="polite">
-            <span className="workflow-indicator-num">
-              {String(activeStep + 1).padStart(2, "0")}
+            <span className="workflow-slot-clip">
+              <span ref={slotNumRef} className="workflow-indicator-num">
+                {String(activeStep + 1).padStart(2, "0")}
+              </span>
             </span>
             <div className="workflow-indicator-meta">
               <span className="micro">ACTIVE STAGE // 04</span>
-              <strong>{activeTitle}</strong>
+              <span className="workflow-slot-clip">
+                <strong ref={slotTitleRef} className="workflow-slot-title">
+                  {activeTitle}
+                </strong>
+              </span>
             </div>
           </div>
         </div>
 
         <div className="practice-right-col">
-          <WorkflowCanvas activeStep={activeStep} />
+          <div className="workflow-canvas-sweep-wrap">
+            <WorkflowCanvas activeStep={activeStep} />
+            <div key={sweepKey} className="workflow-header-sweep" aria-hidden="true" />
+          </div>
 
           <div className="process-list">
             {workflow.map(([title, model, description], index) => {
@@ -122,6 +175,7 @@ export default function PracticeSection() {
           </div>
         </div>
       </div>
+      <GitHubActivity />
     </section>
   );
 }
