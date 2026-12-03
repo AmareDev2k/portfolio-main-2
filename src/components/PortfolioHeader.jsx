@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, X } from '@phosphor-icons/react';
-import { motion, useScroll } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const destinations = [
   ['home', 'Home'], ['portfolio', 'Selected work'], ['about', 'About'],
@@ -12,7 +12,8 @@ export default function PortfolioHeader() {
   const toggle = useRef(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const backdropOpacity = useTransform(scrollY, [0, 100], [0, 1]);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -34,6 +35,7 @@ export default function PortfolioHeader() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="portfolio-header">
+        <motion.div aria-hidden="true" className="header-backdrop" style={{ opacity: backdropOpacity }} />
         <div className="header-inner">
           <a className="wordmark" href="#home" aria-label="Aravinda Amarasingha, home">
             <span className="brand-symbol" aria-hidden="true" />

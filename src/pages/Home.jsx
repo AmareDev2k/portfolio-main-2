@@ -9,7 +9,7 @@ import FeaturedProject from '../components/FeaturedProject';
 import WorkflowDiagram from '../components/WorkflowDiagram';
 import TopographicBackground from '../components/motion/TopographicBackground';
 import ParallaxLayer from '../components/motion/ParallaxLayer';
-import ScrollZoomFrame from '../components/motion/ScrollZoomFrame';
+import ParallaxPortrait from '../components/motion/ParallaxPortrait';
 import useReducedMotionPreference from '../components/motion/useReducedMotionPreference';
 import { RevealMask, TraceLine, VelocityTicker } from '../components/motion/KineticPrimitives';
 import heroPortrait from '../../assets/my.png';
@@ -26,7 +26,7 @@ const workflow = [
 function Hero() {
   const scene = useRef(null);
   const reduce = useReducedMotionPreference();
-  const { scrollYProgress } = useScroll({ target: scene, offset: ['start 75px', 'end end'] });
+  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end end'] });
   const tilt = useSpring(0, { stiffness: 100, damping: 22 });
 
   function followPointer(event) {
@@ -49,7 +49,7 @@ function Hero() {
           </ParallaxLayer>
           <figure className="hero-portrait">
             <motion.div className="portrait-tilt" style={{ rotateY: reduce ? 0 : tilt }}>
-              <ScrollZoomFrame className="portrait-window" progress={scrollYProgress} src={heroPortrait} alt="Portrait of Aravinda Amarasingha" />
+              <ParallaxPortrait className="portrait-window" progress={scrollYProgress} src={heroPortrait} alt="Portrait of Aravinda Amarasingha" />
             </motion.div>
           </figure>
           <p className="hero-intro intro-rise">I build Java backends, web applications and the interfaces that bring them together.</p>
