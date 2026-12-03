@@ -136,6 +136,197 @@ export const skills = [
   }
 ];
 
+export const ideFiles = [
+  {
+    path: "backend/spring-boot.java",
+    folder: "backend",
+    name: "spring-boot.java",
+    language: "JAVA 17 // SPRING BOOT",
+    statusBadge: "M",
+    symbols: ["CustomerController", "findById()", "create()", "CustomerService"],
+    summary: "Layered REST services, DTO validation, MVC/DAO separation, and OpenAPI Swagger documentation.",
+    tags: ["Java 17", "Spring Boot", "REST APIs", "OOP Design", "Swagger UI"],
+    code: `package lk.aravinda.portfolio.api;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/customers")
+@RequiredArgsConstructor
+public class CustomerController {
+
+    private final CustomerService customerService;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CustomerDto> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(customerService.getVerifiedCustomer(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<CustomerDto> create(@Valid @RequestBody CreateCustomerReq req) {
+        CustomerDto saved = customerService.register(req);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+}`
+  },
+  {
+    path: "backend/django-api.py",
+    folder: "backend",
+    name: "django-api.py",
+    language: "PYTHON // DJANGO REST",
+    statusBadge: "U",
+    symbols: ["ApplicationViewSet", "get_queryset()", "CursorPagePagination"],
+    summary: "Role-based access control, Simple JWT authentication, server-side filtering, and SMTP pipelines.",
+    tags: ["Python", "Django / DRF", "Simple JWT", "RBAC", "SMTP Mail"],
+    code: `from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated
+from .models import Application
+from .permissions import IsEmployerOrApplicant
+from .pagination import CursorPagePagination
+
+class ApplicationViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticated, IsEmployerOrApplicant]
+    pagination_class = CursorPagePagination
+
+    def get_queryset(self):
+        user = self.request.user
+        base_qs = Application.objects.select_related("job", "candidate")
+
+        if user.role == "EMPLOYER":
+            return base_qs.filter(job__company_id=user.company_id)
+
+        return base_qs.filter(candidate=user)`
+  },
+  {
+    path: "frontend/react-ui.tsx",
+    folder: "frontend",
+    name: "react-ui.tsx",
+    language: "TYPESCRIPT // REACT 18",
+    statusBadge: "M",
+    symbols: ["SystemStatusPill", "StatusProps", "useState"],
+    summary: "Responsive React interfaces with Tailwind CSS, Framer Motion, GSAP ScrollTrigger, and WebGL/Canvas.",
+    tags: ["React", "JavaScript", "Tailwind CSS", "HTML5 & CSS3", "Motion / GSAP"],
+    code: `import { useState } from "react";
+
+interface StatusProps {
+  endpoint: string;
+  latencyMs: number;
+}
+
+export function SystemStatusPill({ endpoint, latencyMs }: StatusProps) {
+  const [state] = useState<"idle" | "online">("online");
+
+  return (
+    <div className="flex items-center gap-3 font-mono text-xs">
+      <span
+        className="h-2 w-2 rounded-full bg-[#D2FF00]"
+        data-state={state}
+        aria-hidden="true"
+      />
+      <span>{endpoint}</span>
+      <span className="tabular-nums opacity-75">{latencyMs}ms</span>
+    </div>
+  );
+}`
+  },
+  {
+    path: "database/postgresql.sql",
+    folder: "database",
+    name: "postgresql.sql",
+    language: "SQL // RELATIONAL SCHEMA",
+    statusBadge: "",
+    symbols: ["attendance_records", "idx_attendance_session"],
+    summary: "Normalized relational data modeling across PostgreSQL and MySQL with indexed query paths and MongoDB fluency.",
+    tags: ["PostgreSQL", "MySQL", "Relational Databases", "Data Modeling", "MongoDB"],
+    code: `-- Normalized multi-branch attendance & fee ledger schema
+CREATE TABLE attendance_records (
+    id          BIGSERIAL PRIMARY KEY,
+    student_id  BIGINT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    session_id  BIGINT NOT NULL REFERENCES class_sessions(id),
+    marked_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    method      VARCHAR(16) NOT NULL CHECK (method IN ('QR_SCAN', 'MANUAL')),
+    UNIQUE (student_id, session_id)
+);
+
+CREATE INDEX idx_attendance_session
+    ON attendance_records (session_id, marked_at DESC);`
+  },
+  {
+    path: "devops/docker.yml",
+    folder: "devops",
+    name: "docker.yml",
+    language: "YAML // CONTAINERS & CI",
+    statusBadge: "",
+    symbols: ["services.api", "services.postgres"],
+    summary: "Containerized local environments, reproducible Maven/Vite builds, Git workflows, and edge deployment.",
+    tags: ["Docker", "Git & GitHub", "Vercel", "Maven", "Agile"],
+    code: `services:
+  api:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      retries: 5`
+  },
+  {
+    path: ".vscode/settings.json",
+    folder: ".vscode",
+    name: "settings.json",
+    language: "JSON // WORKBENCH THEME",
+    statusBadge: "",
+    symbols: ["workbench.colorTheme", "editor.fontFamily"],
+    summary: "Portfolio theme configuration pairing JetBrains Mono with Deep Charcoal (#11130F) and Electric Lime (#D2FF00).",
+    tags: ["JetBrains Mono", "#11130F", "#D2FF00", "Editor Config"],
+    code: `{
+  "workbench.colorTheme": "Aravinda Olive-Lime Dark",
+  "editor.fontFamily": "'JetBrains Mono', 'Geist Mono', monospace",
+  "editor.fontLigatures": true,
+  "editor.minimap.enabled": true,
+  "workbench.colorCustomizations": {
+    "editor.background": "#131510",
+    "sideBar.background": "#161813",
+    "activityBar.background": "#11130F",
+    "tab.activeBorderTop": "#D2FF00"
+  }
+}`
+  },
+  {
+    path: "docs/architecture.md",
+    folder: "docs",
+    name: "architecture.md",
+    language: "MARKDOWN // ARCHITECTURE SPEC",
+    statusBadge: "U",
+    symbols: ["# Aravinda Amarasingha", "## Focus Areas", "## Operating Principle"],
+    summary: "Full-stack engineering discipline: clean data structures, algorithms, documentation, and team delivery.",
+    tags: ["Data Structures", "Algorithms", "Problem Solving", "Technical Writing", "Team Collaboration"],
+    code: `# Aravinda Amarasingha — Engineering Stack
+
+## Focus Areas
+- Backend Systems: Java 17, Spring Boot, Django REST Framework
+- Data Layer: PostgreSQL, MySQL, normalized schemas & indexing
+- Frontend Craft: React, Tailwind CSS, GSAP, Lenis, Canvas 2D
+- Fundamentals: OOP Design, Data Structures, Algorithms, Git
+
+## Operating Principle
+Measure query cost, latency targets, and authorization boundaries before UI polish.`
+  }
+];
+
 export const education = [
   {
     id: 1,
