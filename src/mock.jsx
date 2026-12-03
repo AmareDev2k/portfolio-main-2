@@ -1,3 +1,61 @@
+export const featuredProjects = [
+  {
+    id: 'edupulse',
+    title: 'EduPulse',
+    category: 'Institute management platform',
+    description: 'One workspace for class schedules, student records, fee receipts and QR attendance across institute branches.',
+    previews: [
+      {
+        label: 'Landing page', url: 'https://www.eduplus.live',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/eduplus-landing.webp', width: 1440, height: 900,
+        alt: 'EduPulse landing page with a classroom photograph beside its multi-branch platform introduction.',
+      },
+      {
+        label: 'Web app', url: 'https://app.eduplus.live',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/eduplus-app.webp', width: 1440, height: 900,
+        alt: 'Public app entry page showing QR attendance, student profiles and class scheduling.',
+      },
+    ],
+  },
+  {
+    id: 'ndura',
+    title: 'Ndura',
+    category: 'Travel & mobility',
+    description: 'A Sri Lankan car hire website where travellers can explore vehicles, arrange a private driver and plan a trip.',
+    previews: [
+      {
+        label: 'Visit Ndura', url: 'https://www.ndura.lk',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293687/ndura.webp', width: 1440, height: 900,
+        alt: 'Ndura homepage with its travel photography and car hire search.',
+      },
+    ],
+  },
+  {
+    id: 'vandor',
+    title: 'Vandor UI',
+    category: 'Open-source contribution',
+    description: 'I contributed three animated backgrounds to the component library. Explore the contour lines, flowing mesh and reactive dot grid in their live playgrounds.',
+    repository: 'https://github.com/vandordev/ui',
+    previews: [
+      {
+        label: 'SimplexTopo', url: 'https://vandor-ui.vercel.app/docs/backgrounds/simplex-topo',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293686/simplex-topo.webp', width: 1340, height: 576,
+        alt: 'Thin elevation contours sweeping across the SimplexTopo playground.',
+      },
+      {
+        label: 'FluidMesh', url: 'https://vandor-ui.vercel.app/docs/backgrounds/fluid-mesh',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293685/fluid-mesh.webp', width: 1340, height: 576,
+        alt: 'Soft, folded gradients across the FluidMesh playground.',
+      },
+      {
+        label: 'DotMatrix', url: 'https://vandor-ui.vercel.app/docs/backgrounds/dot-matrix',
+        image: 'https://res.cloudinary.com/kbvh7thv/image/upload/v1796293685/dot-matrix.webp', width: 1340, height: 576,
+        alt: 'A regular grid of dots expanding and fading across the DotMatrix playground.',
+      },
+    ],
+  },
+];
+
 export const projects = [
   {
     id: 1,
@@ -7,8 +65,23 @@ export const projects = [
     category: "Browser Extension",
     badge: "NEW",
     link: "https://github.com/AmareDev2k/summit-block",
-    docLink: "/summit-block/doc",
-    image: "/assets/projects/summit-block.png"
+    docLink: "/summit-block/doc"
+  },
+  {
+    id: 5,
+    title: "TalentSync — Online Job Board & Recruitment Portal",
+    description: "An end-to-end full-stack recruitment platform connecting job seekers with recruiting employers. Engineered with a secure Django REST Framework (DRF) backend, normalized PostgreSQL database, Simple JWT authentication, and a responsive React frontend. Features role-based access control (RBAC), employer applicant-tracking dashboards, multi-parameter job search with server-side pagination, and automated SMTP email notifications.",
+    technologies: ["React", "Django", "Django REST Framework", "PostgreSQL", "Simple JWT", "RBAC", "SMTP Mail"],
+    category: "Fullstack Application",
+    link: "https://github.com/AmareDev2k/talentsync-fullstack"
+  },
+  {
+    id: 6,
+    title: "Amare EDU — Learning Management System",
+    description: "A production-grade, feature-rich school and learning management platform built with Django. Engineered with multi-role access control (Superadmin, Lecturer, Student, Parent), academic course hierarchies, automated grade calculation with PDF transcript generation, an interactive timed quiz engine, Stripe & GoPay tuition payment processing, and full multi-language internationalization (i18n).",
+    technologies: ["Django", "Python", "Bootstrap 5", "Chart.js", "PostgreSQL", "Stripe API", "ReportLab"],
+    category: "Fullstack Platform",
+    link: "https://github.com/AmareDev2k/Amare-edu-lms"
   },
   {
     id: 2,
@@ -33,24 +106,6 @@ export const projects = [
     technologies: ["Spring Boot", "REST API", "Swagger UI", "Thymeleaf", "Bootstrap 5"],
     category: "Backend",
     link: "https://github.com/aravinda-dev2004/customer-sv"
-  },
-  {
-    id: 5,
-    title: "TalentSync — Online Job Board & Recruitment Portal",
-    description: "An end-to-end full-stack recruitment platform connecting job seekers with recruiting employers. Engineered with a secure Django REST Framework (DRF) backend, normalized PostgreSQL database, Simple JWT authentication, and a responsive React frontend. Features role-based access control (RBAC), employer applicant-tracking dashboards, multi-parameter job search with server-side pagination, and automated SMTP email notifications.",
-    technologies: ["React", "Django", "Django REST Framework", "PostgreSQL", "Simple JWT", "RBAC", "SMTP Mail"],
-    category: "Fullstack Application",
-    link: "https://github.com/AmareDev2k/talentsync-fullstack",
-    image: "/assets/projects/talentsync.png"
-  },
-  {
-    id: 6,
-    title: "Amare EDU — Learning Management System",
-    description: "A production-grade, feature-rich school and learning management platform built with Django. Engineered with multi-role access control (Superadmin, Lecturer, Student, Parent), academic course hierarchies, automated grade calculation with PDF transcript generation, an interactive timed quiz engine, Stripe & GoPay tuition payment processing, and full multi-language internationalization (i18n).",
-    technologies: ["Django", "Python", "Bootstrap 5", "Chart.js", "PostgreSQL", "Stripe API", "ReportLab"],
-    category: "Fullstack Platform",
-    link: "https://github.com/AmareDev2k/Amare-edu-lms",
-    image: "/assets/projects/amare-edu.png"
   }
 ];
 
@@ -106,6 +161,7 @@ export const education = [
 ];
 
 export const personalInfo = {
+  portrait: "https://res.cloudinary.com/kbvh7thv/image/upload/v1796293763/my.png",
   name: "Aravinda Amarasingha",
   title: "Full Stack Developer | Java Specialist",
   tagline: "Building Strong Fundamentals in Java, Databases & Backend Development",

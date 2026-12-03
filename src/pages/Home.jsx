@@ -2,19 +2,20 @@ import { useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, MapPin, Plus } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
-import { education, personalInfo, projects, skills } from '../mock';
+import { education, featuredProjects, personalInfo, projects, skills } from '../mock';
 import PortfolioHeader from '../components/PortfolioHeader';
 import ProjectCard from '../components/ProjectCard';
+import FeaturedProject from '../components/FeaturedProject';
 import WorkflowDiagram from '../components/WorkflowDiagram';
 import TopographicBackground from '../components/motion/TopographicBackground';
 import ParallaxLayer from '../components/motion/ParallaxLayer';
-import ScrollZoomFrame from '../components/motion/ScrollZoomFrame';
+import ParallaxPortrait from '../components/motion/ParallaxPortrait';
 import useReducedMotionPreference from '../components/motion/useReducedMotionPreference';
-import { RevealMask, TraceLine, VelocityTicker } from '../components/motion/KineticPrimitives';
-import heroPortrait from '../../assets/my.png';
+import { RevealMask, TraceLine } from '../components/motion/KineticPrimitives';
+import LogoMarquee from '../components/ui/logo-marquee';
 import '../portfolio.css';
 
-const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'Nvidia'];
+const tools = ['Java', 'Spring Boot', 'React', 'Python', 'Django', 'PostgreSQL', 'GitHub', 'Vercel', 'Supabase', 'OpenAI', 'Clerk', 'Turso', 'Claude', 'NVIDIA'];
 const workflow = [
   ['System design', 'Claude Opus', 'I map latency, scaling constraints and failure modes before committing to an architecture. The decisions go into an architecture decision record.'],
   ['Repository mapping', 'Gemini 3 Pro', 'I trace dependencies across services and check the impact of a change before starting a refactor.'],
@@ -25,7 +26,7 @@ const workflow = [
 function Hero() {
   const scene = useRef(null);
   const reduce = useReducedMotionPreference();
-  const { scrollYProgress } = useScroll({ target: scene, offset: ['start 75px', 'end end'] });
+  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end end'] });
   const tilt = useSpring(0, { stiffness: 100, damping: 22 });
 
   function followPointer(event) {
@@ -48,7 +49,7 @@ function Hero() {
           </ParallaxLayer>
           <figure className="hero-portrait">
             <motion.div className="portrait-tilt" style={{ rotateY: reduce ? 0 : tilt }}>
-              <ScrollZoomFrame className="portrait-window" progress={scrollYProgress} src={heroPortrait} alt="Portrait of Aravinda Amarasingha" />
+              <ParallaxPortrait className="portrait-window" progress={scrollYProgress} src={personalInfo.portrait} alt="Portrait of Aravinda Amarasingha" />
             </motion.div>
           </figure>
           <p className="hero-intro intro-rise">I build Java backends, web applications and the interfaces that bring them together.</p>
@@ -73,9 +74,12 @@ function Work() {
   return <section id="portfolio" className="work-section section-space">
     <div className="shell">
       <div className="section-heading"><RevealMask><h2>Selected <em>work.</em></h2></RevealMask>
-        <span className="micro section-note">{String(projects.length).padStart(2, '0')} projects</span></div>
-      <div className="featured-grid">{projects.filter(p => p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
-      <div className="archive-list">{projects.filter(p => !p.image).map(p => <ProjectCard key={p.id} project={p} />)}</div>
+        <span className="micro section-note">{String(featuredProjects.length + projects.length).padStart(2, '0')} projects</span></div>
+      {featuredProjects.map(project => <FeaturedProject key={project.id} project={project} />)}
+      <h2 id="more-projects" className="earlier-work-heading">More <em>projects.</em></h2>
+      <div className="archive-list">
+        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
+      </div>
     </div>
   </section>;
 }
@@ -150,7 +154,7 @@ export default function Home() {
     if (target) target.scrollIntoView({ behavior: 'instant' });
   }, [hash]);
   return <div className="portfolio"><PortfolioHeader /><main id="main-content">
-    <Hero /><VelocityTicker className="tool-ticker" items={tools} itemClassName="ticker-item" baseSpeed={1.1} />
+    <Hero /><LogoMarquee logos={tools} />
     <Work /><About /><Practice /><Background />
   </main><Footer /></div>;
 }
